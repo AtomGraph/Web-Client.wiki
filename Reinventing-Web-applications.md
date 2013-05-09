@@ -67,9 +67,9 @@ are already spent on systems that were outdated before they even got installed.
 But how can we avoid this in the future? We need to take a fresh look at Web applications. And we think Graphity
 provides the first solution of this kind. It consists of the following:
 
-* uniform data model: a cornerstone of universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion)
-* generic Web applications: implemented in a declarative fashion, they work natively on the uniform data model
-* quality data
+* _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm), where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs.
+* _generic Web applications_. implemented in a declarative fashion, they work natively on the uniform data model
+* _quality data!_
 
 The above points are no less than a recipe for the implementation of the bottom layer of Semantic Web: data
 integration on a global scale. We will show how Graphity helps you with all of the options, so you can focus on
