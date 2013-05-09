@@ -59,7 +59,7 @@ globally. Consider that for a moment with the following factors:
 * source code is prone to bugs: more source code means more bugs
 * proprietary integration platforms make the process easier and more user-friendly, but still provide the old many-to-many solution and also put the customer in a lock-in with switching-costs
 * data conversion code is also prone to poor performance, as there are theoretical and practical mismatches between data models (such as object-oriented, relational, XML, JSON, RDF etc.) that eventually lead to leaky abstractions
-* imperative languages suffer from poor concurrency, while declarative languages are becoming popular (see [The Downfall of Imperative Programming](http://fpcomplete.com/the-downfall-of-imperative-programming/))
+* imperative languages suffer from poor concurrency, while declarative languages are becoming popular (see [The Downfall of Imperative Programming](http://fpcomplete.com/the-downfall-of-imperative-programming/)). It is possible to implement application logic in declarative languages and in such way essentially convert it to data that can be managed. 
 
 We think the many-to-many data integration approach does not scale, and the general "(Web) application is
 domain-specific source code" paradigm has become obsolete. Software cannot be un-written and billions of dollars
