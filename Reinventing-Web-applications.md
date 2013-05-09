@@ -59,15 +59,11 @@ globally. Consider that for a moment with the following factors:
 * source code is prone to bugs: more source code means more bugs
 * proprietary integration platforms make the process easier and more user-friendly, but still provide the old many-to-many solution and also put the customer in a lock-in with switching-costs
 * data conversion code is also prone to poor performance, as there are theoretical and practical mismatches between data models (such as object-oriented, relational, XML, JSON, RDF etc.) that eventually lead to leaky abstractions
-* imperative languages suffer from poor concurrency, while declarative languages are becoming popular (see [The Downfall of Imperative Programming](http://fpcomplete.com/the-downfall-of-imperative-programming/)). It is possible to implement application logic in declarative languages and in such way essentially convert it to data that can be managed. 
+* imperative languages suffer from poor concurrency, while declarative languages are becoming popular (see [The Downfall of Imperative Programming](http://fpcomplete.com/the-downfall-of-imperative-programming/)).
 
-We think the many-to-many data integration approach does not scale, and the general "(Web) application is
-domain-specific source code" paradigm has become obsolete. Software cannot be un-written and billions of dollars
-are already spent on systems that were outdated before they even got installed.
-But how can we avoid this in the future? We need to take a fresh look at Web applications. And we think Graphity
-provides the first solution of this kind. It consists of the following:
+Many-to-many data integration approach does not scale and leads to exponential costs over the long term. The general "(Web) application is domain-specific source code" paradigm has become obsolete. Software cannot be un-written and billions of dollars are already spent on systems that were outdated before they even got installed. But how can we avoid this in the future? We need to take a fresh look at Web applications. The solution consists of the following:
 
-* _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm), where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs.
+* _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm) where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs.
 * _generic Web applications_. Implemented in a declarative fashion, they work natively on the uniform data model
 * _quality data!_
 
@@ -90,7 +86,8 @@ When published on the Web, RDF data (usually in conjunction with SPARQL endpoint
 RDF and Linked Data have the following advantages:
 * explicit global identifiers (URIs) allow linking databases at an unprecedented level of granularity
 * databases are schema-less and effortless to merge (when was the last time you effortlessly merged relational
-databases?) 
+databases?)
+* various pair-wise incompatible data models and formats can be reconciled using RDF as the uniform intermediary
 * the vocabularies used to describe the data can be globally shared, extended, and reused
 * application logic can be moved to data, making them more generic, and the data -- more explicit and reusable
 * standard technologies and extensive tool support make the switching-costs negligible
@@ -101,8 +98,8 @@ in Linked Data access, as real-world objects obviously cannot be retrieved as in
 
 In other words, Linked Data is the native fabric of the machine-readable Web. It is the only standard solution to
 global data integration for which the demand is increasing, and the first one to transcend the decades-long data
-silos. In fact, Google and Facebook have both developed proprietary closed-wall platforms as alternatives to Linked
-Data: [Knowledge Graph](http://www.google.com/insidesearch/features/search/knowledge.html) and
+silos while providing linear costs over the long term.
+In fact, Google and Facebook have both developed proprietary closed-wall platforms as alternatives to Linked Data: [Knowledge Graph](http://www.google.com/insidesearch/features/search/knowledge.html) and
 [Open Graph](http://developers.facebook.com/docs/concepts/opengraph/), respectively. If you're not using Linked Data
 yet, we strongly encourage you to do yourself a favor and start now!
 
