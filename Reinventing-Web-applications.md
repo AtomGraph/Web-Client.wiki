@@ -146,6 +146,8 @@ Finite state machines
 XSLT analogy
 Context resource
 
+open-source collaborative? user interface
+
 Graphity
 ========
 
