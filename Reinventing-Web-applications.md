@@ -68,7 +68,7 @@ But how can we avoid this in the future? We need to take a fresh look at Web app
 provides the first solution of this kind. It consists of the following:
 
 * _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm), where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs.
-* _generic Web applications_. implemented in a declarative fashion, they work natively on the uniform data model
+* _generic Web applications_. Implemented in a declarative fashion, they work natively on the uniform data model
 * _quality data!_
 
 The above points are no less than a recipe for the implementation of the bottom layer of Semantic Web: data
