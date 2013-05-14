@@ -65,7 +65,7 @@ Many-to-many data integration approach does not scale and leads to exponential c
 
 * _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm) where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs.
 * _generic Web applications_. Implemented in a declarative fashion, they work natively on the uniform data model.
-* _quality data!_. The quality of data determines the quality of the application that is free of domain logic.
+* _quality data!_ The quality of data determines the quality of the application that is free of domain logic.
 
 The above points are no less than a recipe for the implementation of the bottom layer of Semantic Web: data
 integration on a global scale. We will show how Graphity helps you with all of the options, so you can focus on
