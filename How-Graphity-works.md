@@ -7,11 +7,12 @@ a lack of better term) contains resource templates that map URI templates to SPA
 for request matching and response building. [SPIN Modeling Vocabulary](http://spinrdf.org/spin.html) by
 [TopQuadrant](http://www.topquadrant.com) is used to express SPARQL queries and their templates as RDF.
 
+On the presentation layer, XSLT kicks in as the last processing step to transform the RDF/XML loaded by the processor into XHTML, if that is what was requested. The stylesheet combines RDF payload with metadata from vocabularies and ontologies to build a Bootstrap-based layout. Graphity includes a default layout as well as vocabulary-specific stylesheets that attempt to provide the best user experience.
+
 Such architecture is robust and independent of programming language and platform. Ideally, when building a
 data-oriented Web application on Graphity, it is configured fully declaratively and the Java code of the processor
 is not touched. It is as simple as overriding XSLT templates to change the layout, entering URI templates to
-change the sitemap, and attaching SPARQL queries to retrieve the right data. If required however, relevant
-Client classes and templates can be easily included and extended to achieve custom functionality.
+change the sitemap, and attaching SPARQL queries to retrieve the right data. Furthermore, all of the templates can be reused across Graphity applications, and we hope to build an ecosystem and a community around them. If required however, relevant Client classes and templates can be easily included and extended to achieve custom functionality.
 
 Since Linked Data is a combination of HTTP/REST and RDF, Graphity's main dependencies are [Apache Jena](http://jena.apache.org) to manipulate RDF and [Jersey](http://jersey.java.net) (implementation of [JAX-RS](https://jax-rs-spec.java.net)) to handle HTTP and REST. Graphity's implementation can be seen as a bridge between the two frameworks. [Saxon](http://www.saxonica.com) is used to perform XSLT transformations.
 
