@@ -11,8 +11,8 @@ Currently supported parameters
 <table>
   <thead>
     <tr>
-      <td>Property</td>
-      <td>Description</td>
+      <th>Property</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
