@@ -1,10 +1,10 @@
 Getting started
 ---------------
 
-* [what is Linked Data](What-is-Linked-Data)
-* [how Graphity works](How-Graphity-works)
-* [installing Graphity](Installation)
-* [extending Graphity](Extending-Graphity)
-* [configuring Graphity](Cofiguration)
+* [what is Linked Data](wiki/What-is-Linked-Data)
+* [how Graphity works](wiki/How-Graphity-works)
+* [installing Graphity](wiki/Installation)
+* [extending Graphity](wiki/Extending-Graphity)
+* [configuring Graphity](wiki/Cofiguration)
 * JavaDoc
-* [useful tools](Tools)
+* [useful tools](wiki/Tools)
