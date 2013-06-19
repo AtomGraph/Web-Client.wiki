@@ -1,7 +1,7 @@
 For a sample `Hello World` kind of application using Graphity, check out [sample webapp](../../../client-sample-app).
 
 In Java
-=======
+-------
 
 * extend Resource from [org.graphity.client.model.ResourceBase](../../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java)
 * override the JAX-RS-compatible constructor and remember to add annotations its arguments
@@ -33,7 +33,7 @@ In Java
 * register your Resource class in your Application constructor and/or `getClasses()` method
 
 In sitemap ontology
-===================
+-------------------
 
 * `owl:import` [Graphity Client ontology](../../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl) or [Graphity Processor ontology](../../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)
 
@@ -50,7 +50,7 @@ In sitemap ontology
         </init-param>
 
 In XSLT
-=======
+-------
 
 * `xsl:import` [org/graphity/client/writer/local-xhtml.xsl])() to use default local webapp layout
 * `xsl:import` [org/graphity/client/writer/global-xhtml.xsl]() to use default layout with LD browser capabilities
