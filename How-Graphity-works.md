@@ -10,6 +10,8 @@ a lack of better term) contains resource templates that map URI templates to SPA
 for request matching and response building. [SPIN Modeling Vocabulary](http://spinrdf.org/spin.html) by
 [TopQuadrant](http://www.topquadrant.com) is used to express SPARQL queries and their templates as RDF.
 
+You can find more details in [Linked Data Processor specification](Linked-Data-Processor-specification).
+
 User interface
 --------------
 
