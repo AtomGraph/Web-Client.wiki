@@ -1,58 +1,58 @@
-Extending Jena Java?
-----------------
+For a sample `Hello World` kind of application using Graphity, check out [sample webapp](../../../client-sample-app).
 
-This generic Linked Data browser is an example of a webapp that can be built on Graphity LDP.
-3rd party Linked Data webapps can be rapidly built by including, extending, or overriding the relevant classes and XSLT stylesheets from this package.
+In Java
+=======
 
-* [`org.graphity.browser`](https://github.com/Graphity/graphity-browser/tree/master/src/main/java/org/graphity/browser): Classes shared by all Graphity Browser applications
-    * [`org.graphity.browser.Application`](https://github.com/Graphity/graphity-browser/blob/master/src/main/java/org/graphity/browser/Application.java): Subclass to get an entry point to the webapp. [JAX-RS](http://docs.oracle.com/javaee/6/tutorial/doc/giepu.html) Resources, [`Provider`s](http://jackson.codehaus.org/javadoc/jax-rs/1.0/javax/ws/rs/ext/Providers.html), and configuration is initialized here
-    * [`org.graphity.browser.Resource`](https://github.com/Graphity/graphity-browser/blob/master/src/main/java/org/graphity/browser/Resource.java): Base class for all Browser Resources and apps built on it.
-    * [`org.graphity.browser.provider`](https://github.com/Graphity/graphity-browser/tree/master/src/main/java/org/graphity/browser/provider): Browser-specific `Provider` subclasses
-        * [`org.graphity.browser.provider.xslt`](https://github.com/Graphity/graphity-browser/tree/master/src/main/java/org/graphity/browser/provider/xslt): Browser-specific subclasses for writing [`Response`](http://jackson.codehaus.org/javadoc/jax-rs/1.0/javax/ws/rs/core/Response.html). XSLT stylesheets located [`here`](https://github.com/Graphity/graphity-browser/tree/master/src/main/resources/org/graphity/browser/provider/xslt) and its subfolders. They translate request parameters into XSLT parameters.
-    * [`org.graphity.browser.resource`](https://github.com/Graphity/graphity-browser/tree/master/src/main/java/org/graphity/browser/resource): Custom JAX-RS Resources
-        * [`org.graphity.browser.resource.SPARQLEndpoint`](https://github.com/Graphity/graphity-browser/blob/master/src/main/java/org/graphity/browser/resource/SPARQLEndpoint.java): SPARQL endpoint
+* extend Resource from [org.graphity.client.model.ResourceBase](../../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java)
+* override the JAX-RS-compatible constructor and remember to add annotations its arguments
 
-XSLT stylesheets
-================
+        public ResourceBase(@Context UriInfo uriInfo, @Context Request request, @Context HttpHeaders httpHeaders, @Context ResourceConfig resourceConfig,
+            @Context OntModel sitemap, @Context SPARQLEndpoint endpoint,
+            @QueryParam("limit") @DefaultValue("20") Long limit,
+            @QueryParam("offset") @DefaultValue("0") Long offset,
+            @QueryParam("order-by") String orderBy,
+            @QueryParam("desc") @DefaultValue("false") Boolean desc)
+        {
+            super(uriInfo, request, httpHeaders,
+                resourceConfig, sitemap, endpoint,
+                limit, offset, orderBy, desc);
 
-XHTML
------
+            // custom logic
+        }
 
-* [`resources/org/graphity/browser/provider/xslt`](https://github.com/Graphity/graphity-browser/tree/master/src/main/resources/org/graphity/browser/provider/xslt)
-    * [`imports`](https://github.com/Graphity/graphity-browser/tree/master/src/main/resources/org/graphity/browser/provider/xslt/imports): Ontology-specific stylesheets (e.g. overriding templates for certain properties), imported by the master stylesheet
-        * [`default.xsl`](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/browser/provider/xslt/imports/default.xsl): Default templates and functions for rendering RDF/XML subject/predicate/object nodes as XHTML elements. Design-independent.
-    * [`Resource.xsl`](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/browser/provider/xslt/Resource.xsl): master stylesheet (includes design) for rendering RDF/XML with both single and multiple resources (lists) into XHTML
+* override `@Path` class annotation
 
+* extend Application from [org.graphity.client.ApplicationBase](../../blob/master/src/main/java/org/graphity/client/ApplicationBase.java)
+* configure JAX-RS application class in web.xml
 
-Using resources in your project
--------------------------------
+        <init-param>
+            <param-name>javax.ws.rs.Application</param-name>
+            <param-value>com.semanticreports.Application</param-value>
+        </init-param>
 
-In order to include the above stylesheets into your own Maven project, you can add the following execution for `maven-dependency-plugin` to your `pom.xml`:
+* register your Resource class in your Application constructor and/or `getClasses()` method
 
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-dependency-plugin</artifactId>
-      <version>2.1</version>
-      <executions>
-        <execution>
-          <id>resource-dependencies</id>
-          <phase>generate-resources</phase>
-          <goals>
-            <goal>unpack-dependencies</goal>
-          </goals>
-          <configuration>
-            <includeArtifactIds>browser</includeArtifactIds>
-            <includeGroupIds>org.graphity</includeGroupIds>
-            <includes>**\/*.xsl</includes>
-            <outputDirectory>${project.build.directory}/classes</outputDirectory>
-          </configuration>
-        </execution>
-      </executions>
-    </plugin>
+In sitemap ontology
+===================
 
-This will copy all reusable `.xsl` files from browser's `resource` folder.
+* `owl:import` [Graphity Client ontology](../../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl) or [Graphity Processor ontology](../../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)
 
-Resources
-=========
+        <xsl:import href="../../../org/graphity/client/writer/functions.xsl"/>
+        <xsl:import href="../../../org/graphity/client/writer/group-sort-triples.xsl"/>
+        <xsl:import href="../../../org/graphity/client/writer/local-xhtml.xsl"/>
 
-* [`resources/org/graphity/browser/vocabulary/ontology.ttl`](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/browser/vocabulary/ontology.ttl): Application-specific ontology/sitemap. Imports general Graphity ontology. Contains metadata of JAX-RS Resources as well as SPIN query Resources used by them.
+* create `/src/main/resources/prefix-mapping.n3` to configure mappings to locally cached copies of vocabularies, if any
+* configure sitemap ontology location in web.xml
+
+        <init-param>
+            <param-name>http://processor.graphity.org/ontology#ontologyLocation</param-name>
+            <param-value>com/sample/ontology/sitemap.ttl</param-value>
+        </init-param>
+
+In XSLT
+=======
+
+* `xsl:import` [org/graphity/client/writer/local-xhtml.xsl])() to use default local webapp layout
+* `xsl:import` [org/graphity/client/writer/global-xhtml.xsl]() to use default layout with LD browser capabilities
+* make copies of local-xhtml.xsl and/or layout.xsl and remove/change the templates for custom layout
+* configure stylesheet location in web.xml
