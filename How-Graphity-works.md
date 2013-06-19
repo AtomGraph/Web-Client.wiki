@@ -13,6 +13,8 @@ is not touched. It is as simple as overriding XSLT templates to change the layou
 change the sitemap, and attaching SPARQL queries to retrieve the right data. If required however, relevant
 Client classes and templates can be easily included and extended to achieve custom functionality.
 
+Since Linked Data is a combination of HTTP/REST and RDF, Graphity's main dependencies are [Apache Jena](http://jena.apache.org) to manipulate RDF and [Jersey](http://jersey.java.net) (implementation of [JAX-RS](https://jax-rs-spec.java.net)) to handle HTTP and REST. Graphity's implementation can be seen as a bridge between the two frameworks.
+
 What Graphity provides for developers:
 * open-source code base built on established frameworks such as Jena, Jersey, and Saxon
 * support of established vocabularies such as FOAF and SIOC
