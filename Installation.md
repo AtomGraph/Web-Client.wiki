@@ -1,5 +1,5 @@
 Running standalone Client
-=========================
+-------------------------
 
 To run Graphity Client:
 * checkout the source code from this Git repository
@@ -9,7 +9,7 @@ To run Graphity Client:
 * open the webapp in a browser (on an address such as `http://localhost:8080/`; depends on host and/or context path)
 
 Using Client in your [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
-=========================
+------------------------
 
 To add Graphity Client dependency:
 * checkout the source code from this Git repository
