@@ -56,3 +56,8 @@ In XSLT
 * `xsl:import` [org/graphity/client/writer/global-xhtml.xsl]() to use default layout with LD browser capabilities
 * make copies of local-xhtml.xsl and/or layout.xsl and remove/change the templates for custom layout
 * configure stylesheet location in web.xml
+
+        <init-param>
+            <param-name>http://client.graphity.org/ontology#stylesheet</param-name>
+            <param-value>org/graphity/client/writer/global-xhtml.xsl</param-value>
+        </init-param>
