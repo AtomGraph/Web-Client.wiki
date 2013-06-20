@@ -39,4 +39,4 @@ To add Graphity Client dependency:
         </filter>
 
 * pom.xml execution
-* extract Twitter Bootstrap distribution into `/src/main/webapp/static/` folder
+* extract [Twitter Bootstrap](http://twitter.github.io/bootstrap/) distribution into `/src/main/webapp/static/` folder
