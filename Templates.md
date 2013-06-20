@@ -30,7 +30,7 @@ During [request processing](How-Graphity-works) in Graphity, if a resource with 
 
 Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary](http://code.google.com/p/linked-data-api/wiki/API_Vocabulary). We are also considering reusing [POWDER](http://www.w3.org/TR/powder-dr/) for OWL modelling based on URI templates.
 
-[Graphity Processor vocabulary](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) contains some pre-defined, commonly used SPIN templates that you can reuse (by importing the GP OWL vocabulary and referencing them). You can of course define your own SPIN templates and queries in your own ontology, by adding their RDF reporesentations.
+[Graphity Processor vocabulary](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) contains some pre-defined, commonly used SPIN templates such as `gp:ConstructResourcesTemplate` that you can reuse (by importing the GP OWL vocabulary and referencing them). You can of course define your own SPIN templates and queries in your own ontology, by adding their RDF reporesentations.
 
 SPIN
 ----
