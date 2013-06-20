@@ -51,7 +51,7 @@ In sitemap ontology
 In XSLT
 -------
 
-* `xsl:import` [org/graphity/client/writer/local-xhtml.xsl])(../blob/master/src/main/resources/org/graphity/client/writer/local-xhtml.xsl) to use default local webapp layout
+* `xsl:import` [org/graphity/client/writer/local-xhtml.xsl](../blob/master/src/main/resources/org/graphity/client/writer/local-xhtml.xsl) to use default local webapp layout
 
         <xsl:import href="../../../org/graphity/client/writer/functions.xsl"/>
         <xsl:import href="../../../org/graphity/client/writer/group-sort-triples.xsl"/>
