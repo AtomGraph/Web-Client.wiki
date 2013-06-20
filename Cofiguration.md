@@ -19,7 +19,7 @@ Currently supported parameters
     <tr>
       <td><code>http://rdfs.org/ns/void#sparqlEndpoint</code></td>
       <td>(Remote) SPARQL endpoint Graphity is operating on. This endpoint is also accessible via local endpoint proxy,
-e.g. `http://localhost:8080/sparql`. By default, none is specified, in which case Graphity is serving its own sitemap ontology on the local endpoint</td>
+e.g. <code><a href="http://localhost:8080/sparql">http://localhost:8080/sparql</a></code>. By default, none is specified, in which case Graphity is serving its own sitemap ontology on the local endpoint</td>
     </tr>
     <tr>
       <td><code>http://jena.hpl.hp.com/Service#queryAuthUser</code></td>
@@ -31,15 +31,15 @@ e.g. `http://localhost:8080/sparql`. By default, none is specified, in which cas
     </tr>
     <tr>
       <td><code>http://server.graphity.org/ontology#cacheControl</code></td>
-      <td>`Cache-Control` response header value. Currently this is webapp-scoped (all responses share the same value).</td>
+      <td><code>Cache-Control</code> response header value. Currently this is webapp-scoped (all responses share the same value).</td>
     </tr>
     <tr>
       <td><code>http://server.graphity.org/ontology#resultLimit</code></td>
-      <td>`LIMIT` value Graphity sets on `SELECT` queries executed against the local SPARQL endpoint, in order to limit the number of results</td>
+      <td><code>LIMIT</code> value Graphity sets on `SELECT` queries executed against the local SPARQL endpoint, in order to limit the number of results</td>
     </tr>
     <tr>
       <td><code>http://processor.graphity.org/ontology#ontologyPath</code></td>
-      <td>Path (relative to webapp base URI) on which ontology graph will be accessible. It resolves to e.g. `http://localhost:8080/ontology`.</td>
+      <td>Path (relative to webapp base URI) on which ontology graph will be accessible. It resolves to e.g. <code><a href="http://localhost:8080/ontology">http://localhost:8080/ontology</a></code>.</td>
     </tr>
     <tr>
       <td><code>http://processor.graphity.org/ontology#ontologyLocation</code></td>
@@ -56,4 +56,4 @@ e.g. `http://localhost:8080/sparql`. By default, none is specified, in which cas
   </tbody>
 </table>
 
-_At some point we might move to native RDF configuration)._
+_At some point we might move to native RDF configuration._
