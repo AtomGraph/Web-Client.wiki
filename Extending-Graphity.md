@@ -3,7 +3,7 @@ For a sample `Hello World` kind of application using Graphity, check out [sample
 In Java
 -------
 
-* extend Resource from [org.graphity.client.model.ResourceBase](../../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java)
+* extend Resource from [org.graphity.client.model.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java)
 * override the JAX-RS-compatible constructor and remember to add annotations its arguments
 
         public ResourceBase(@Context UriInfo uriInfo, @Context Request request, @Context HttpHeaders httpHeaders, @Context ResourceConfig resourceConfig,
@@ -22,7 +22,7 @@ In Java
 
 * override `@Path` class annotation
 
-* extend Application from [org.graphity.client.ApplicationBase](../../blob/master/src/main/java/org/graphity/client/ApplicationBase.java)
+* extend Application from [org.graphity.client.ApplicationBase](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java)
 * configure JAX-RS application class in web.xml
 
         <init-param>
@@ -35,11 +35,10 @@ In Java
 In sitemap ontology
 -------------------
 
-* `owl:import` [Graphity Client ontology](../../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl) or [Graphity Processor ontology](../../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)
+* `owl:import` [Graphity Client ontology](../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl) or [Graphity Processor ontology](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)
 
-        <xsl:import href="../../../org/graphity/client/writer/functions.xsl"/>
-        <xsl:import href="../../../org/graphity/client/writer/group-sort-triples.xsl"/>
-        <xsl:import href="../../../org/graphity/client/writer/local-xhtml.xsl"/>
+        : a owl:Ontology ;
+            owl:imports gp:, lda: , void:, foaf: .
 
 * create `/src/main/resources/prefix-mapping.n3` to configure mappings to locally cached copies of vocabularies, if any
 * configure sitemap ontology location in web.xml
@@ -52,8 +51,13 @@ In sitemap ontology
 In XSLT
 -------
 
-* `xsl:import` [org/graphity/client/writer/local-xhtml.xsl])() to use default local webapp layout
-* `xsl:import` [org/graphity/client/writer/global-xhtml.xsl]() to use default layout with LD browser capabilities
+* `xsl:import` [org/graphity/client/writer/local-xhtml.xsl])(../blob/master/src/main/resources/org/graphity/client/writer/local-xhtml.xsl) to use default local webapp layout
+
+        <xsl:import href="../../../org/graphity/client/writer/functions.xsl"/>
+        <xsl:import href="../../../org/graphity/client/writer/group-sort-triples.xsl"/>
+        <xsl:import href="../../../org/graphity/client/writer/local-xhtml.xsl"/>
+
+* `xsl:import` [org/graphity/client/writer/global-xhtml.xsl](../blob/master/src/main/resources/org/graphity/client/writer/global-xhtml.xsl) to use default layout with LD browser capabilities
 * make copies of local-xhtml.xsl and/or layout.xsl and remove/change the templates for custom layout
 * configure stylesheet location in web.xml
 
