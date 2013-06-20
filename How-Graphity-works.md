@@ -26,4 +26,6 @@ change the sitemap, and attaching SPARQL queries to retrieve the right data. Fur
 
 Dependencies
 ------------
-Since Linked Data is a combination of HTTP/REST and RDF, Graphity's main dependencies are [Apache Jena](http://jena.apache.org) to manipulate RDF and [Jersey](http://jersey.java.net) (implementation of [JAX-RS](https://jax-rs-spec.java.net)) to handle HTTP and REST. Graphity's implementation can be seen as a bridge between the two frameworks. [Saxon](http://www.saxonica.com) is used to perform XSLT transformations.
+Since Linked Data is a combination of HTTP/REST and RDF, Graphity's main dependencies are [Apache Jena](http://jena.apache.org) to manipulate RDF and [Jersey](http://jersey.java.net) (implementation of [JAX-RS](https://jax-rs-spec.java.net)) to handle HTTP and REST. Graphity's implementation can be seen as a bridge between the two frameworks.
+
+[Saxon](http://www.saxonica.com) is used to perform XSLT transformations. Twitter [Bootstrap](http://twitter.github.io/bootstrap/) is used as CSS layout framework.
