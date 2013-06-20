@@ -15,7 +15,7 @@ You can find more details in [Linked Data Processor specification](Linked-Data-P
 User interface
 --------------
 
-On the presentation layer, XSLT kicks in as the last processing step to transform the RDF/XML loaded by the processor into XHTML, if that is what was requested. The stylesheet combines RDF payload with metadata from vocabularies and ontologies to build a Bootstrap-based layout. Graphity includes a default layout as well as vocabulary-specific stylesheets that attempt to provide the best user experience.
+On the presentation layer, XSLT kicks in as the last processing step to transform the RDF/XML loaded by the processor into XHTML, if that is what was requested. The stylesheet combines RDF payload with metadata from vocabularies and ontologies to build a [Bootstrap](http://twitter.github.io/bootstrap/)-based layout. Graphity includes a default layout as well as vocabulary-specific stylesheets that attempt to provide the best user experience.
 
 Declarative components
 ----------------------
