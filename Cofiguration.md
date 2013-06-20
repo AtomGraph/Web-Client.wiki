@@ -1,4 +1,4 @@
-Graphity is configured in [web.xml](../../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<init-param>`, for example:
+Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<init-param>`, for example:
 
         <init-param>
             <param-name>http://rdfs.org/ns/void#sparqlEndpoint</param-name>
