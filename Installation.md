@@ -4,7 +4,7 @@ Running standalone Client
 To run Graphity Client:
 * checkout the source code from this Git repository
 * checkout the source code of [Graphity Server](https://github.com/Graphity/graphity-ldp/) dependency (it is not available on Maven yet)
-* build Client as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
+* build Client as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html) (as specified by the default `standalone` Maven profile)
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
 * open the webapp in a browser (on an address such as `http://localhost:8080/`; depends on host and/or context path)
 
@@ -14,7 +14,7 @@ Using Client in your [Maven Web application](http://maven.apache.org/guides/mini
 To add Graphity Client dependency:
 * checkout the source code from this Git repository
 * checkout the source code of [Graphity Server](https://github.com/Graphity/graphity-ldp/) dependency (it is not available on Maven yet)
-* change POM to build a `.jar`
+* switch to `dependency` Maven profile (it NetBeans, this is done under "Set Configuration" in project menu). Alterantively, you can change POM to build a `.jar` like this:
 
         <packaging>jar</packaging>
 
