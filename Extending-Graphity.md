@@ -27,7 +27,7 @@ In Java
 
         <init-param>
             <param-name>javax.ws.rs.Application</param-name>
-            <param-value>com.semanticreports.Application</param-value>
+            <param-value>com.sample.Application</param-value>
         </init-param>
 
 * register your Resource class in your Application constructor and/or `getClasses()` method
