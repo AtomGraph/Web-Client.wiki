@@ -14,7 +14,7 @@ Using Client in your [Maven Web application](http://maven.apache.org/guides/mini
 To add Graphity Client dependency:
 * checkout the source code from this Git repository
 * checkout the source code of [Graphity Server](https://github.com/Graphity/graphity-ldp/) dependency (it is not available on Maven yet)
-* switch to `dependency` Maven profile (it NetBeans, this is done under "Set Configuration" in project menu). Alterantively, you can change POM to build a `.jar` like this:
+* switch to `dependency` Maven profile (it NetBeans, this is done under "Set Configuration" in project menu). Alternatively, you can change POM to build a `.jar` like this:
 
         <packaging>jar</packaging>
 
