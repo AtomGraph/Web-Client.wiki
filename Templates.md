@@ -39,8 +39,8 @@ The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary]
 
 Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, it is always bound to the URI of the request (including query string). In other words, if you define a template with query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
 
-SPIN
-----
+SPIN templates
+--------------
 
 Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN constraints](http://spinrdf.org/spin.html#spin-constraints) using the `spin:constraint` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
 
