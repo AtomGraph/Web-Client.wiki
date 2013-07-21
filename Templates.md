@@ -35,10 +35,6 @@ Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.ora
 
 The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary](http://code.google.com/p/linked-data-api/wiki/API_Vocabulary). We are also considering reusing [POWDER](http://www.w3.org/TR/powder-dr/) for OWL modelling based on URI templates.
 
-[Graphity Processor vocabulary](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) contains some pre-defined, commonly used SPIN templates such as `gp:ConstructResourcesTemplate` that you can reuse (by importing the GP OWL vocabulary and referencing them). You can of course define your own SPIN templates and queries in your own ontology, by adding their RDF representations.
-
-Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, it is always bound to the URI of the request (including query string). In other words, if you define a template with query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
-
 SPIN templates
 --------------
 
@@ -83,7 +79,9 @@ In this case, `?type` is bound to a value, which is a URI resource `void:Dataset
 
 It is useful to have SPIN templates for a class of SPARQL queries that have the same structure and only differ by values being bound. In the example above, a query returning descriptions of instances of some type is defined as a template with the type as an argument, instead of having a version of the query for each of the types.
 
-The examples above assume both the templates, the queries and the calls are in the same RDF graph. However, queries, templates and arguments can also be defined in an external document and/or using a different namespace, eg. `gp:DescribeInstancesTemplate`, `gp:type` (template argument) etc.
+The examples above assume both the templates, the queries and the calls are in the same RDF graph. However, queries, templates and arguments can also be defined in an external document and/or using a different namespace. [Graphity Processor vocabulary](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) contains some pre-defined, commonly used SPIN templates such as `gp:ConstructResourcesTemplate` that you can reuse (by importing the GP OWL vocabulary and referencing them). You can of course define your own SPIN templates and queries in your own ontology, by adding their RDF representations.
+
+Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, it is always bound to the URI of the request (including query string). In other words, if you define a template with query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
 
 Read more about SPIN templates: [SPIN - Modeling Vocabulary](http://spinrdf.org/spin.html). 
 
