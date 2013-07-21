@@ -66,7 +66,7 @@ A call to this template (e.g. `spin:constraint [ a :DescribeInstancesTemplate ]`
 	    :type void:Dataset
 	] ;
 
-In this case, `?type` is bound to a value, which is a URI resource `void:Dataset` in this case. This template call produces such query:
+Variable `?type` is bound to a value, which is a URI resource `void:Dataset` in this case. This template call produces such query:
 
 	DESCRIBE ?instance WHERE {
 	    {
