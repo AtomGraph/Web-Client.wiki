@@ -28,7 +28,12 @@ During [request processing](How-Graphity-works) in Graphity, if a resource with 
         ?subject ?property ?object .
     }
 
-Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary](http://code.google.com/p/linked-data-api/wiki/API_Vocabulary). We are also considering reusing [POWDER](http://www.w3.org/TR/powder-dr/) for OWL modelling based on URI templates.
+URI templates
+-------------
+
+Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/ontology{mode: (\\?mode=[^&]+)?}` takes precedence over the catch-all `/{path: .*}`.
+
+The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary](http://code.google.com/p/linked-data-api/wiki/API_Vocabulary). We are also considering reusing [POWDER](http://www.w3.org/TR/powder-dr/) for OWL modelling based on URI templates.
 
 [Graphity Processor vocabulary](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) contains some pre-defined, commonly used SPIN templates such as `gp:ConstructResourcesTemplate` that you can reuse (by importing the GP OWL vocabulary and referencing them). You can of course define your own SPIN templates and queries in your own ontology, by adding their RDF representations.
 
@@ -36,6 +41,49 @@ Like in SPIN API, `?this` variable has a special meaning in Graphity. When proce
 
 SPIN
 ----
+
+Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN constraints](http://spinrdf.org/spin.html#spin-constraints) using the `spin:constraint` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
+
+Templates are instances of `spin:Template` and have query attached to them using the `spin:body` property. It is possible to define arguments for SPIN templates using `spin:constraint`, and set them in the template call. SPIN template example with `type` as an argument :
+
+	:DescribeInstancesTemplate a spin:Template ;
+	    spin:body :DescribeInstances ;
+	    spin:constraint [ a       spl:Argument ;
+			spl:predicate :type ;
+			spl:valueType rdfs:Resource
+		] ;
+	    rdfs:isDefinedBy : .
+
+	:DescribeInstances    a       sp:Describe, sp:Query ;
+	      sp:text """DESCRIBE ?instance WHERE {
+	    {
+		SELECT ?instance
+		WHERE {
+		    ?instance a ?type .
+		}
+	    } .
+	}"""^^xsd:string .
+
+A call to this template (e.g. `spin:constraint [ a :DescribeInstancesTemplate ]`) without arguments will produce a query as shown above in `:DescribeInstances`, where `?type` is a variable. However, the `type` argument can be set in the template call, for example:
+
+	spin:constraint [ a :DescribeInstancesTemplate ;
+	    :type void:Dataset
+	] ;
+
+In this case, `?type` is bound to a value, which is a URI resource `void:Dataset` in this case. This template call produces such query:
+
+	DESCRIBE ?instance WHERE {
+	    {
+		SELECT ?instance
+		WHERE {
+		    ?instance a <http://rdfs.org/ns/void#Dataset> .
+		}
+	    } .
+	}
+
+It is useful to have SPIN templates for a class of SPARQL queries that have the same structure and only differ by values being bound. In the example above, a query returning descriptions of instances of some type is defined as a template with the type as an argument, instead of having a version of the query for each of the types.
+
+The examples above assume both the templates, the queries and the calls are in the same RDF graph. However, queries, templates and arguments can also be defined in an external document and/or using a different namespace, eg. `gp:DescribeInstancesTemplate`, `gp:type` (template argument) etc.
 
 Read more about SPIN templates: [SPIN - Modeling Vocabulary](http://spinrdf.org/spin.html). 
 
