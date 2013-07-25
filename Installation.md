@@ -6,7 +6,7 @@ To run Graphity Client:
 * checkout the source code of [Graphity Server](https://github.com/Graphity/graphity-ldp/) dependency (it is not available on Maven yet)
 * build Client as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html) (as specified by the default `standalone` Maven profile)
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
-* open the webapp in a browser (on an address such as `http://localhost:8080/`; depends on host and/or context path)
+* open the webapp in a browser (on an address such as [http://localhost:8080/](http://localhost:8080/); depends on host, Tomcat port and/or application context path)
 
 Using Client in your [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
 ------------------------
