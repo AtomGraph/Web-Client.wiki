@@ -11,13 +11,13 @@ An example of a resource template for the ontology document:
         rdfs:subClassOf foaf:Document ,
     	[ a owl:Restriction ;
     		owl:onProperty lda:uriTemplate ;
-    		owl:hasValue "/ontology{mode: (\\?mode=[^&]+)?}"
+    		owl:hasValue "/ontology"
     	] ;
         spin:constraint [ a gp:ConstructResourcesTemplate ] ;
         rdfs:label "Ontology document resource" ;
         rdfs:isDefinedBy : .
 
-In this example, resource with `/ontology{mode: (\\?mode=[^&]+)?}` URI template is mapped to a SPARQL query built from `gp:ConstructResourcesTemplate` SPIN template. URI template is modeled as OWL retriction subclass, while the SPIN template is attached directly using `spin:constraint` property.
+In this example, resource with `/ontology` URI template is mapped to a SPARQL query built from `gp:ConstructResourcesTemplate` SPIN template. URI template is modeled as OWL retriction subclass, while the SPIN template is attached directly using `spin:constraint` property.
 
 During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI `ontology` (relativized against webapps base URI) is requested, the following query from GP vocabulary will be executed:
 
@@ -31,7 +31,7 @@ During [request processing](How-Graphity-works) in Graphity, if a resource with 
 URI templates
 -------------
 
-Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/ontology{mode: (\\?mode=[^&]+)?}` takes precedence over the catch-all `/{path: .*}`.
+Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/ontology` takes precedence over the catch-all `/{path: .*}`.
 
 The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary](http://code.google.com/p/linked-data-api/wiki/API_Vocabulary). We are also considering reusing [POWDER](http://www.w3.org/TR/powder-dr/) for OWL modelling based on URI templates.
 
