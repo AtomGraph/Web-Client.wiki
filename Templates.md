@@ -97,10 +97,9 @@ Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout m
 * `/rdf:RDF/rdf:Description/*/@rdf:resource` object resource
 * `/rdf:RDF/rdf:Description/*/@rdf:nodeID` object blank node ID
 
-The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. The main stylesheet that gets invoked by [`MessageBodyWriter`] to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration).
-
 There are currently following default template modes that should be reused by Graphity applications, if possible:
 * `rdf:RDF` - model level templates found in the master layout stylesheet
+    * default one which renders full resource description
     * `gc:ListMode` renders a list of resources (possibly with descriptions)
     * `gc:TableMode` renders a table with resources as rows and properties as columns
     * `gc:ThumbnailMode` renders a gallery of thumbnails
@@ -109,6 +108,8 @@ There are currently following default template modes that should be reused by Gr
     * `gc:HeaderMode` renders resource header (by default with type information)
     * `gc:PropertyListMode` renders definition list with property names and values (by default grouped by resource types)
 
-[`DataManager`](../blob/master/src/main/java/org/graphity/client/util/DataManager.java) implements [`URIResolver`](http://docs.oracle.com/javase/7/docs/api/javax/xml/transform/URIResolver.html) to resolve known URIs accessed from XSLT into locally cached copies of ontologies that are stored under [`/src/main/resources/org/graphity/client/vocabulary`](../tree/master/src/main/resources/org/graphity/client/vocabulary). Other URIs are ignored by default, but `DataManager` could be extended so that XSLT would load ontologies and execute queries over HTTP. However, this could dramatically increase transformation time.
+The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). The master layout stylesheet imports vocabulary-specific resource-level stylesheets. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. 
 
-The transformations are plugged into JAX-RS using [`ModelXSLTWriter`](../blob/master/src/main/java/org/graphity/client/writer/ModelXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://jsr311.java.net/nonav/javadoc/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`ApplicationBase`](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java).
+The transformations are plugged into the application using [`ModelXSLTWriter`](../blob/master/src/main/java/org/graphity/client/writer/ModelXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://jsr311.java.net/nonav/javadoc/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`ApplicationBase`](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java). The main stylesheet that gets invoked by [`MessageBodyWriter`] to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration).
+
+[`DataManager`](../blob/master/src/main/java/org/graphity/client/util/DataManager.java) implements [`URIResolver`](http://docs.oracle.com/javase/7/docs/api/javax/xml/transform/URIResolver.html) to resolve known URIs accessed from XSLT into locally cached copies of ontologies that are stored under [`/src/main/resources/org/graphity/client/vocabulary`](../tree/master/src/main/resources/org/graphity/client/vocabulary). Other URIs are ignored by default, but `DataManager` could be extended so that XSLT would load ontologies and execute queries over HTTP. However, this could dramatically increase transformation time.
