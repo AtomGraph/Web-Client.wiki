@@ -11,11 +11,14 @@ In Java
             @QueryParam("limit") @DefaultValue("20") Long limit,
             @QueryParam("offset") @DefaultValue("0") Long offset,
             @QueryParam("order-by") String orderBy,
-            @QueryParam("desc") @DefaultValue("false") Boolean desc)
+            @QueryParam("desc") @DefaultValue("false") Boolean desc,
+            @QueryParam("graph") URI graphURI,
+            @QueryParam("mode") URI mode)
         {
             super(uriInfo, request, httpHeaders,
                 resourceConfig, sitemap, endpoint,
-                limit, offset, orderBy, desc);
+                limit, offset, orderBy, desc,
+                graphURI, mode);
 
             // custom logic
         }
