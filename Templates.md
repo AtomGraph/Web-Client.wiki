@@ -97,7 +97,7 @@ Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout m
 * `/rdf:RDF/rdf:Description/*/@rdf:resource` object resource
 * `/rdf:RDF/rdf:Description/*/@rdf:nodeID` object blank node ID
 
-The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). The main stylesheet that gets invoked by [`MessageBodyWriter`] to produce response body (in case (X)HTML is requested) is configurable.
+The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. The main stylesheet that gets invoked by [`MessageBodyWriter`] to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration).
 
 [`DataManager`](../blob/master/src/main/java/org/graphity/client/util/DataManager.java) implements [`URIResolver`](http://docs.oracle.com/javase/7/docs/api/javax/xml/transform/URIResolver.html) to resolve known URIs accessed from XSLT into locally cached copies of ontologies that are stored under [`/src/main/resources/org/graphity/client/vocabulary`](../tree/master/src/main/resources/org/graphity/client/vocabulary). Other URIs are ignored by default, but `DataManager` could be extended so that XSLT would load ontologies and execute queries over HTTP. However, this could dramatically increase transformation time.
 
