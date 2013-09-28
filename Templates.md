@@ -88,7 +88,7 @@ Read more about SPIN templates: [SPIN - Modeling Vocabulary](http://spinrdf.org/
 XSLT
 ----
 
-Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually transformed with a group templates for each level of RDF/XML elements. The default stylesheets are implemented for [Jena's RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject but does not nest:
+Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for [Jena's RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject but does not nest:
 * `/rdf:RDF` which represents the RDF model
 * `/rdf:RDF/rdf:Description` resource description which contains properties
 * `/rdf:RDF/rdf:Description/@rdf:about` (subject) resource URI
