@@ -87,3 +87,16 @@ Read more about SPIN templates: [SPIN - Modeling Vocabulary](http://spinrdf.org/
 
 XSLT
 ----
+
+Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually transformed with a group templates for each level of RDF/XML elements. The default stylesheets are implemented for [Jena's RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout:
+* `/rdf:RDF` which represents the RDF model
+* `/rdf:RDF/rdf:Description` resource description which contains properties
+* `/rdf:RDF/rdf:Description/@rdf:about` (subject) resource URI
+* `/rdf:RDF/rdf:Description/@rdf:nodeID` (subject) blank node ID
+* `/rdf:RDF/rdf:Description/*` predicate, e.g. `rdf:type`, which URI is `concat(namespace-uri(), local-name())`
+* `/rdf:RDF/rdf:Description/*/@rdf:resource` object resource
+* `/rdf:RDF/rdf:Description/*/@rdf:nodeID` object blank node ID
+
+[`DataManager`](../../blob/master/src/main/java/org/graphity/client/util/DataManager.java) implements [`URIResolver`](http://docs.oracle.com/javase/7/docs/api/javax/xml/transform/URIResolver.html) to resolve known URIs accessed from XSLT into locally cached copies of ontologies that are stored under [`/src/main/resources`](../../tree/master/src/main/resources). Other URIs are ignored by default, but `DataManager` could be extended so that XSLT would load ontologies over HTTP. This could dramatically increase transformation time.
+
+The transformations are plugged into JAX-RS using [`ModelXSLTWriter`](../../blob/master/src/main/java/org/graphity/client/writer/ModelXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://jsr311.java.net/nonav/javadoc/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`ApplicationBase`](../../blob/master/src/main/java/org/graphity/client/ApplicationBase.java).
