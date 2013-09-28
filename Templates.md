@@ -110,7 +110,9 @@ There are currently following default template modes that should be reused by Gr
     * `gc:CreateMode` which renders an RDF/POST form for creation of new resource
     * `gc:EditMode` which renders an RDF/POST form for editing of existing resource
 
-The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). The master layout stylesheet imports vocabulary-specific resource-level stylesheets. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. 
+The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). The master layout stylesheet imports vocabulary-specific resource-level stylesheets. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources-by-page-of', $absolute-path)` where the key definition is:
+
+    <xsl:key name="resources-by-page-of" match="*[@rdf:about]" use="ldp:pageOf/@rdf:resource"/>
 
 The transformations are plugged into the application using [`ModelXSLTWriter`](../blob/master/src/main/java/org/graphity/client/writer/ModelXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://jsr311.java.net/nonav/javadoc/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`ApplicationBase`](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java). The main stylesheet that gets invoked by `ModelXSLTWriter` to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration). `ModelXSLTWriter` passes a number of JAX-RS parameters into the [`XSLTBuilder`](../blob/master/src/main/java/org/graphity/client/util/XSLTBuilder.java), such as `$base-uri`, `$request-uri`, `$lang`, `$mode`, `$order-by` etc.
 
