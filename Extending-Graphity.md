@@ -3,7 +3,7 @@ For a sample `Hello World` kind of application using Graphity, check out [sample
 In Java
 -------
 
-* extend Resource from [org.graphity.client.model.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java)
+* extend Resource from [org.graphity.client.model.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java). Alternatively, you can extend [org.graphity.client.model.GlobalResourceBase](../blob/master/src/main/java/org/graphity/client/model/GlobalResourceBase.java) which includes Linked Data browser/client functionality.
 * override the JAX-RS-compatible constructor and remember to add annotations its arguments
 
         public ResourceBase(@Context UriInfo uriInfo, @Context Request request, @Context HttpHeaders httpHeaders, @Context ResourceConfig resourceConfig,
