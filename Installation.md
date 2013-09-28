@@ -45,7 +45,7 @@ To add Graphity Client dependency:
         </filter>
 
 * pom.xml execution
-* to import static resources enabled by the `<type>war</type>` dependency, add a [Maven overlay](http://maven.apache.org/plugins/maven-war-plugin/overlays.html) under `<configuration>` or `maven-war-plugin`: 
+* to import static resources enabled by the `<type>war</type>` dependency, add a [Maven overlay](http://maven.apache.org/plugins/maven-war-plugin/overlays.html) under `<configuration>` of `maven-war-plugin`: 
 
         <overlays>
             <overlay>
