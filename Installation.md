@@ -33,6 +33,15 @@ To add Graphity Client dependency:
             <type>war</type>
         </dependency>
 
+* to import static resources enabled by the `<type>war</type>` dependency, add a [Maven overlay](http://maven.apache.org/plugins/maven-war-plugin/overlays.html) under `<configuration>` of `maven-war-plugin`: 
+
+        <overlays>
+            <overlay>
+                <groupId>org.graphity</groupId>
+                <artifactId>client</artifactId>
+            </overlay>
+        </overlays>
+
 * add `main/webapp/WEB-INF/web.xml` with this JAX-RS config:
 
         <filter>
@@ -45,11 +54,3 @@ To add Graphity Client dependency:
         </filter>
 
 * pom.xml execution
-* to import static resources enabled by the `<type>war</type>` dependency, add a [Maven overlay](http://maven.apache.org/plugins/maven-war-plugin/overlays.html) under `<configuration>` of `maven-war-plugin`: 
-
-        <overlays>
-            <overlay>
-                <groupId>org.graphity</groupId>
-                <artifactId>client</artifactId>
-            </overlay>
-        </overlays>
