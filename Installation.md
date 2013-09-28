@@ -19,12 +19,18 @@ To add Graphity Client dependency:
         <packaging>jar</packaging>
 
 * build it as a Maven Java application
-* add Graphity Client as a Maven dependency in your project using an IDE, or in the 'pom.xml' file
+* add Graphity Client as a Maven dependency in your project using an IDE, or in the 'pom.xml' file. The `<type>war</type>` dependency enables reuse of static resources from Graphity Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
 
         <dependency>
             <groupId>org.graphity</groupId>
             <artifactId>client</artifactId>
-            <version>1.0.7-SNAPSHOT</version>
+            <version>1.0.8-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>org.graphity</groupId>
+            <artifactId>client</artifactId>
+            <version>1.0.8-SNAPSHOT</version>
+            <type>war</type>
         </dependency>
 
 * add `main/webapp/WEB-INF/web.xml` with this JAX-RS config:
@@ -39,4 +45,11 @@ To add Graphity Client dependency:
         </filter>
 
 * pom.xml execution
-* extract [Twitter Bootstrap](http://twitter.github.io/bootstrap/) distribution into `/src/main/webapp/static/` folder
+* to import static resources enabled by the `<type>war</type>` dependency, add a [Maven overlay](http://maven.apache.org/plugins/maven-war-plugin/overlays.html) under `<configuration>` or `maven-war-plugin`: 
+
+        <overlays>
+            <overlay>
+                <groupId>org.graphity</groupId>
+                <artifactId>client</artifactId>
+            </overlay>
+        </overlays>
