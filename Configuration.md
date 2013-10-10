@@ -30,12 +30,8 @@ e.g. <code><a href="http://localhost:8080/sparql">http://localhost:8080/sparql</
       <td>Password for authentication against the SPARQL endpoint (so far only HTTP Basic authentication is supported)</td>
     </tr>
     <tr>
-      <td><code>http://server.graphity.org/ontology#cacheControl</code></td>
-      <td><code>Cache-Control</code> response header value. Currently this is webapp-scoped (all responses share the same value).</td>
-    </tr>
-    <tr>
       <td><code>http://server.graphity.org/ontology#resultLimit</code></td>
-      <td><code>LIMIT</code> value Graphity sets on `SELECT` queries executed against the local SPARQL endpoint, in order to limit the number of results</td>
+      <td><code>LIMIT</code> value Graphity sets on <code>SELECT</code> queries executed against the local SPARQL endpoint, in order to limit the number of results</td>
     </tr>
     <tr>
       <td><code>http://processor.graphity.org/ontology#ontologyPath</code></td>
@@ -55,5 +51,7 @@ e.g. <code><a href="http://localhost:8080/sparql">http://localhost:8080/sparql</
     </tr>
   </tbody>
 </table>
+
+As opposed to [Graphity Server configuration](../../graphity-ldp/blob/master/src/main/webapp/WEB-INF/web.xml) which specifies <code>Cache-Control</code> response header value for the whole application, the Client allows it to be configured in the sitemap per each [resource template](Templates).
 
 _At some point we might move to native RDF configuration._
