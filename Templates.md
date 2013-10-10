@@ -12,12 +12,16 @@ An example of a resource template for the ontology document:
     	[ a owl:Restriction ;
     		owl:onProperty lda:uriTemplate ;
     		owl:hasValue "/ontology"
-    	] ;
-        spin:constraint [ a gp:ConstructResourcesTemplate ] ;
+    	] ,
+	[ a owl:Restriction ;
+		owl:onProperty gp:cacheControl ;
+		owl:hasValue "public, max-age=3600"
+	] ;
+        spin:query [ a gp:ConstructResourcesTemplate ] ;
         rdfs:label "Ontology document resource" ;
         rdfs:isDefinedBy : .
 
-In this example, resource with `/ontology` URI template is mapped to a SPARQL query built from `gp:ConstructResourcesTemplate` SPIN template. URI template is modeled as OWL retriction subclass, while the SPIN template is attached directly using `spin:constraint` property.
+In this example, resource with `/ontology` URI template is mapped to a SPARQL query built from `gp:ConstructResourcesTemplate` SPIN template. URI template is modeled as OWL retriction subclass, while the SPIN template is attached directly using `spin:query` property.
 
 During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI `ontology` (relativized against webapps base URI) is requested, the following query from GP vocabulary will be executed:
 
@@ -38,7 +42,7 @@ The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary]
 SPIN templates
 --------------
 
-Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN constraints](http://spinrdf.org/spin.html#spin-constraints) using the `spin:constraint` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
+Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN templates](http://spinrdf.org/spin.html#spin-templates) using the `spin:query` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
 
 Templates are instances of `spin:Template` and have query attached to them using the `spin:body` property. It is possible to define arguments for SPIN templates using `spin:constraint`, and set them in the template call. SPIN template example with `type` as an argument :
 
@@ -60,9 +64,9 @@ Templates are instances of `spin:Template` and have query attached to them using
 	    } .
 	}"""^^xsd:string .
 
-A call to this template (e.g. `spin:constraint [ a :DescribeInstancesTemplate ]`) without arguments will produce a query as shown above in `:DescribeInstances`, where `?type` is a variable. However, the `type` argument can be set in the template call, for example:
+A call to this template (e.g. `spin:query [ a :DescribeInstancesTemplate ]`) without arguments will produce a query as shown above in `:DescribeInstances`, where `?type` is a variable. However, the `type` argument can be set in the template call, for example:
 
-	spin:constraint [ a :DescribeInstancesTemplate ;
+	spin:query [ a :DescribeInstancesTemplate ;
 	    :type void:Dataset
 	] ;
 
