@@ -10,13 +10,13 @@ An example of a resource template for the ontology document:
     :OntologyDocResource a owl:Class ;
         rdfs:subClassOf foaf:Document ,
     	[ a owl:Restriction ;
-    		owl:onProperty lda:uriTemplate ;
-    		owl:hasValue "/ontology"
+            owl:onProperty lda:uriTemplate ;
+            owl:hasValue "/ontology"
     	] ,
 	[ a owl:Restriction ;
-		owl:onProperty gp:cacheControl ;
-		owl:hasValue "public, max-age=3600"
-	] ;
+            owl:onProperty gp:cacheControl ;
+            owl:hasValue "public, max-age=3600"
+        ] ;
         spin:query [ a gp:ConstructResourcesTemplate ] ;
         rdfs:label "Ontology document resource" ;
         rdfs:isDefinedBy : .
