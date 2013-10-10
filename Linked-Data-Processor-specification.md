@@ -111,7 +111,7 @@ Resource templates SHOULD be defined in a sitemap ontology using OWL class restr
 		owl:onProperty lda:uriTemplate ;
 		owl:hasValue "/{path: .*}"
 	] ;
-    spin:constraint [ a :DescribeTemplate ] .
+    spin:query [ a :DescribeTemplate ] .
 
 :DescribeTemplate a spin:Template ;
     spin:body [ a sp:Describe ;
@@ -134,16 +134,16 @@ Page resources MUST have their own resource templates in the sitemap ontology. P
 
 Page description SHOULD be obtained by dynamically setting `LIMIT` and `OFFSET` on the generated SPARQL query. Query templates SHOULD NOT include explicit `LIMIT` or `OFFSET` clauses.
 
-The following example shows a template of page resource:
+The following example shows a template of container resource:
 ```
 # namespace prefixes not repeated
 
-:ResourcePageResource a owl:Class ,
+:ResourceContainer a owl:Class ,
     [ a owl:Restriction ;
         owl:onProperty lda:uriTemplate ;
-        owl:hasValue "/resources?limit={limit: [0-9]+}&offset={offset: [0-9]+}"
+        owl:hasValue "/resources"
     ] ;
-    spin:constraint [ a :DescribeResourcesTemplate ] .
+    spin:query [ a :DescribeResourcesTemplate ] .
 
 :DescribeResourcesTemplate a spin:Template ;
     spin:body [  a       sp:Describe ;
