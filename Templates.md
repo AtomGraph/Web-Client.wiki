@@ -13,7 +13,7 @@ An example of a resource template for the ontology document:
             owl:onProperty lda:uriTemplate ;
             owl:hasValue "/ontology"
     	] ,
-	[ a owl:Restriction ;
+        [ a owl:Restriction ;
             owl:onProperty gp:cacheControl ;
             owl:hasValue "public, max-age=3600"
         ] ;
