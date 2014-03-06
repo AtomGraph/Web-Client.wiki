@@ -90,7 +90,7 @@ _Resource template_ defines a class of Linked Data resources. Resource template 
 * URI template that defines a class of resources which are identified by a matching URI [[JAXRS](#ref-jax-rs)]
 * SPARQL query template that defines a class of queries used to generate representations of said resources [[SPIN](#ref-spin)]
 
-URI templates MUST be relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the _relative Request-URI_, which is obtained by relativizing Request-URI against the base URI of the server. The query string SHOULD be included, as it is significant in resource identification. If there are several matching templates, the most specific one MUST be chosen using a priority algorithm [[JAX-RS](#rdf-jax-rs)].
+URI templates MUST be relative, and thus independent of the host of the server (or context path on which the server is deployed). URI templates are matched against the _relative Request-URI_, which is obtained by relativizing Request-URI against the base URI of the server. If there are several matching templates, the most specific one MUST be chosen using a priority algorithm [[JAX-RS](#rdf-jax-rs)].
 
 SPIN template calls (instances of the template class) can have arguments. At execution time, the query will already have the variables declared in the argument descriptors pre-assigned with the arguments in the template call. `?this` variable has a special meaning (following the convention of SPIN): it represents the context resource, and its value MUST always be bound to the absolute Request-URI. For the purposes of Linked Data serving, the query templates MUST only be `DESCRIBE` or `CONSTRUCT` templates.
 
