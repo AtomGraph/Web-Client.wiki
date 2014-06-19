@@ -149,7 +149,7 @@ Implications
 
 The implications of such Linked Data platform architecture are far-reaching.
 
-The core specification can be implemented as a generic program, which processes declarative RDF configurations of applications. This is similar to an XSLT processor transforming XML, but the Linked Data processor is instead transforming HTTP requests into HTTP responses. Such program can be implemented in a state-less and functional fashion, as a state machine trough which the configuration runs. Such properties have positive effect on performance, memory management and parallelism.
+The core specification can be implemented as a generic program, which processes declarative RDF configurations of applications. This is similar to an XSLT processor transforming XML, but the Linked Data processor is instead transforming HTTP requests into HTTP responses. Such program can be implemented in a state-less and functional fashion, as a state machine trough which the configuration runs. Such properties have positive effect on scalability, memory management and parallelism.
 
 The processor is generic, and can be applied for any kind of Linked Data applications regardless of the nature of its data. Its code base is finite, since application logic moves from source code to declarative data. Such logic can again be managed as RDF, for example by building (generic) user interfaces for it, which is a much more intuitive and cheaper approach than writing, building, and debugging source code. Over the long-term, such architecture results in exponentially less source code and lower developer costs compared to current Web applications. If necessary, the generic program can be extended to implement specialized processing.
 
