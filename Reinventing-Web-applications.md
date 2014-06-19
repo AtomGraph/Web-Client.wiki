@@ -163,6 +163,8 @@ We are looking for community feedback and support to develop a specification for
 Graphity
 --------
 
-Graphity is a reference read-write Linked Data platform implementation, from which the processor specification can be extracted. It does not invent any new technology, it simply combines RDF, SPARQL, SPIN, RDF/POST, XSLT and other established technologies into a new Linked Data processing model. Besides basic processing, it adds features necessary to modern Web applications, such as authentication and authorization, as well as Linked Data features such as browser mode. The full list of Graphity features can be found under [Features](Features).
+Graphity is a reference read-write Linked Data platform implementation, from which the processor specification can be extracted. It does not invent any new technology, it simply combines RDF, SPARQL, SPIN, RDF/POST, XSLT and other established technologies into a new Linked Data processing model.
+
+Besides basic processing, Graphity adds features necessary to modern Web applications, such as authentication and authorization, as well as Linked Data features such as browser mode. The full list of Graphity features can be found under [Features](Features).
 
 If you're interested in Linked Data and its applications, give Graphity a go!
