@@ -33,7 +33,7 @@ directly mapped from one domain model to the other.
 
 ![API growth 2005-2012](http://blog.programmableweb.com/wp-content/api-growth-6k-600x343.png)
 
-_Source: The Programmable Web_
+_Exponential API growth. Source: The Programmable Web_
 
 As a result, you cannot have your faiblog entries reposted on Twitter or vica versa, unless there is a built-in
 connector or 3rd party software that integrates this specific pair of services. If you run your own site or
@@ -100,10 +100,9 @@ In other words, Linked Data is the native fabric of the machine-readable Web. It
 global data integration for which the demand is increasing, and the first one to transcend the decades-long data
 silos while providing linear costs over the long term.
 In fact, Google and Facebook have both developed proprietary closed-wall platforms as alternatives to Linked Data: [Knowledge Graph](http://www.google.com/insidesearch/features/search/knowledge.html) and
-[Open Graph](http://developers.facebook.com/docs/concepts/opengraph/), respectively. If you're not using Linked Data
-yet, we strongly encourage you to do yourself a favor and start now!
+[Open Graph](http://developers.facebook.com/docs/concepts/opengraph/), respectively. If you're not using Linked Data yet, we strongly encourage you to do yourself a favor and start now!
 
-Linked Data Platform
+Linked Data platform
 --------------------
 
 For the first time, RDF and Linked Data enable an era of generic semantic Web applications. Generic applications
@@ -123,34 +122,45 @@ Web.
 
 Linked Data, as a combination of RDF and REST, forms the prerequisites for generic Web applications. What is
 missing, however, is a specification of how exactly the HTTP methods map to operations on RDF data. The W3C is
-currently addressing this issue via the [Linked Data Platform](http://www.w3.org/2012/ldp/) effort.
+currently addressing this issue via the [Linked Data Platform](http://www.w3.org/2012/ldp/) effort. Unfortunately, the specification is too general and too complex at the same time. For example, it covers binary resources, but does not take into account SPARQL, which after all is _the_ query language for the Semantic Web. We clearly need a different approach.
+
+We propose a much more focused Linked Data platform architecture: instead of specifying general Linked Data platform behavior, we only specify how Linked Data access maps to SPARQL access on triplestores. The actual configuration of both the Linked Data resources and the SPARQL queries should be left to the application. This architecture closely couples Linked Data with triplestores, but we believe this is an advantage, as volumes of RDF data are growing thanks to its uniformity.
 
 Templates
 ---------
 
-The components of Linked Data
-architecture are:
+As it turns out, it is possible to express the Linked Data platform configuration using declarative technologies only, and the key to that is _templates_.
+
+The components of such architecture are:
 * a _resource_, which is identified by a URI and has an RDF representation
-*
-Resources, representations
-State
-Graph
-Queries
+* a _representation_, either RDF serialization such as RDF/XML or Turte, or (X)HTML
+* a _query_, which retrieves RDF representation from a triplestore
 
-processors
-POWDER
-Finite state machines
-XSLT analogy
-Context resource
+RDF resources are often defined in terms of classes. We can define a class of resources which URIs match the same URI template. We can also define a class of RDF resources that share the same shape of RDF representation by attaching it to a template for SPARQL queries. Now, if we assume that resources with the same URI shape have the same representation shape, which is true in RESTful applications, we can consider those two classes of resources equivalent and have a mapping between URI templates and SPARQL templates.
 
-open-source collaborative? user interface
+For every request to such platform, it should be able to map the request URI to a SPARQL query, execute it on the triplestore, and return the result as representation of the requested resource. What exactly is the mapping between URI and SPARQL templates is configured in the application. Since there is a simple regex-like syntax for URI templates, and a [SPIN RDF](http://spinrdf.org) syntax for SPARQL queries, we can define the mapping declaratively in an RDF ontology or vocabulary. The Linked Data platform needs to specify some extra rules on how to modify the SPARQL queries in some cases before executing them. One such example is modifying the base query for pagination.
+
+The application might also need to produce representation types other than RDF, usually (X)HTML. This case can also be handled declaratively by using XSLT stylesheets (made of templates) to transform RDF/XML directly into other textual representations. As with all native-RDF approaches, such tranformations are not trivial but extremely generic and powerful.
+
+Writing RDF data can also be implemented in the same declarative fashion, using templates, class restrictions, and data quality constraints. The last piece of the declarative read-write Linked Data loop is retrieving user input natively as RDF. Luckily, that is covered by [RDF/POST](http://www.lsrn.org/semweb/rdfpost.html) which provides a way to encode RDF as standard HTML form inputs.
+
+Implications
+------------
+
+The implications of such Linked Data platform architecture are far-reaching.
+
+The core specification can be implemented as a generic program, which processes declarative RDF configurations of applications. This is similar to an XSLT processor transforming XML, but the Linked Data processor is instead transforming HTTP requests into HTTP responses. Such program can be implemented in a state-less and functional fashion, as a state machine trough which the configuration runs. Such properties have positive effect on performance, memory management and parallelism.
+
+The processor is generic, and can be applied for any kind of Linked Data applications regardless of the nature of its data. Its code base is finite, since application logic moves from source code to declarative data. Such logic can again be managed as RDF, for example by building (generic) user interfaces for it, which is a much more intuitive and cheaper approach than writing, building, and debugging source code. Over the long-term, such architecture results in exponentially less source code and lower developer costs compared to current Web applications. If necessary, the generic program can be extended to implement specialized processing.
+
+Declarative Web applications open even more new possibilities. They can be imported from remote locations, merged, forked, managed collaboratively, queried and so forth. Even the user interface can be developed collaboratively, as generic XSLT stylesheets. It is possible to build a native, multi-tenant RDF meta-platform, which would host multiple such declarative applications and provide user-friendly means to manage them.
+
+Specification
+-------------
+
+We are looking for community feedback and support to develop a specification for the Linked Data platform architecture explained above. The goal is to submit it to the W3C and reach some kind of official status. The first draft of the specification can be found unsed [Linked Data Processor specification](Linked-Data-Processor-specification).
 
 Graphity
-========
+--------
 
-not reinvent, but leverage standards: SPIN, RDF/POST
-
-Graphity LDP is a fully extensible generic Linked Data platform for building Web applications.
-It can be used for publishing and analysis of open data, as well as import and integration of private user data.
-
-The platform supports standard RDF access methods such as Linked Data and SPARQL endpoints, and includes plugin mechanisms for importing file formats and APIs as RDF.
+Graphity is a reference read-write Linked Data platform implementation, from which the processor specification can be extracted. It does not invent any new technology, it simply combines RDF, SPARQL, SPIN, RDF/POST, XSLT and other established technologies into a new Linked Data processing model. Besides basic processing, it adds features necessary to modern Web applications, such as authentication and authorization, as well as Linked Data features such as browser mode. The full list of Graphity features can be found under [Features](Features).
