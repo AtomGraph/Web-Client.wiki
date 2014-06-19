@@ -153,14 +153,16 @@ The core specification can be implemented as a generic program, which processes 
 
 The processor is generic, and can be applied for any kind of Linked Data applications regardless of the nature of its data. Its code base is finite, since application logic moves from source code to declarative data. Such logic can again be managed as RDF, for example by building (generic) user interfaces for it, which is a much more intuitive and cheaper approach than writing, building, and debugging source code. Over the long-term, such architecture results in exponentially less source code and lower developer costs compared to current Web applications. If necessary, the generic program can be extended to implement specialized processing.
 
-Declarative Web applications open even more new possibilities. They can be imported from remote locations, merged, forked, managed collaboratively, queried and so forth. Even the user interface can be developed collaboratively, as generic XSLT stylesheets. It is possible to build a native, multi-tenant RDF meta-platform, which would host multiple such declarative applications and provide user-friendly means to manage them.
+Declarative Web applications open even more new possibilities. They can be imported from remote locations, merged, forked, managed collaboratively, transformed, queried and so forth. Even the user interface can be developed collaboratively, as generic XSLT stylesheets. It is possible to build a native, multi-tenant RDF meta-platform, which would host multiple such declarative applications and provide user-friendly means to manage them.
 
 Specification
 -------------
 
-We are looking for community feedback and support to develop a specification for the Linked Data platform architecture explained above. The goal is to submit it to the W3C and reach some kind of official status. The first draft of the specification can be found under[Linked Data Processor specification](Linked-Data-Processor-specification).
+We are looking for community feedback and support to develop a specification for the Linked Data platform architecture explained above. The goal is to submit it to the W3C and reach some kind of official status. The first draft of the specification can be found under [Linked Data Processor specification](Linked-Data-Processor-specification).
 
 Graphity
 --------
 
 Graphity is a reference read-write Linked Data platform implementation, from which the processor specification can be extracted. It does not invent any new technology, it simply combines RDF, SPARQL, SPIN, RDF/POST, XSLT and other established technologies into a new Linked Data processing model. Besides basic processing, it adds features necessary to modern Web applications, such as authentication and authorization, as well as Linked Data features such as browser mode. The full list of Graphity features can be found under [Features](Features).
+
+If you're interested in Linked Data and its applications, give Graphity a go!
