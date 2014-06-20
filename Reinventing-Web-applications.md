@@ -158,7 +158,9 @@ Declarative Web applications open even more new possibilities. They can be impor
 Specification
 -------------
 
-We are looking for community feedback and support to develop a specification for the Linked Data platform architecture explained above. The goal is to submit it to the W3C and reach some kind of official status. The first draft of the specification can be found under [Linked Data Processor specification](Linked-Data-Processor-specification).
+We are looking for community feedback and support to create a specification for the Linked Data platform architecture explained above. W3C [Declarative Linked Data Apps](http://www.w3.org/community/declarative-apps/) Community Group was created with the purpose of discussing and developing ideas outlined here. Please join!
+
+The goal is to submit the specification to the W3C and reach some kind of official status. The first draft of the specification can be found under [Linked Data Processor specification](Linked-Data-Processor-specification).
 
 Graphity
 --------
