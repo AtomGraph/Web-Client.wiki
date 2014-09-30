@@ -122,7 +122,7 @@ Web.
 
 Linked Data, as a combination of RDF and REST, forms the prerequisites for generic Web applications. What is
 missing, however, is a specification of how exactly the HTTP methods map to operations on RDF data. The W3C is
-currently addressing this issue via the [Linked Data Platform](http://www.w3.org/2012/ldp/) effort. Unfortunately, the specification is too general and too complex at the same time. For example, it covers binary resources, but does not take into account SPARQL, which after all is _the_ query language for the Semantic Web. We clearly need a different approach.
+currently addressing this issue with the [Linked Data Platform](http://www.w3.org/2012/ldp/) effort. Unfortunately, the specification is too general and too complex at the same time. For example, it covers binary resources, but does not take into account SPARQL, which after all is _the_ query language for the Semantic Web. We clearly need a different approach.
 
 We propose a much more focused Linked Data platform architecture: instead of specifying general Linked Data platform behavior, we only specify how Linked Data access maps to SPARQL access on triplestores. The actual configuration of both the Linked Data resources and the SPARQL queries should be left to the application. This architecture closely couples Linked Data with triplestores, but we believe this is an advantage, as volumes of RDF data are growing thanks to its uniformity.
 
