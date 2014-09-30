@@ -141,9 +141,9 @@ The following example shows a template of container resource:
     gp:orderBy "title"^^xsd:string ;
     gp:desc true ;
     gp:uriTemplate "/container" ;
-    spin:query <#DescribeResources> .
+    spin:query :DescribeResources .
 
-:DescribeResourcesTemplate a sp:Query, sp:Describe ;
+:DescribeResources a sp:Query, sp:Describe ;
       sp:text """DESCRIBE ?subject WHERE {
     {
         SELECT ?subject
