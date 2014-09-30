@@ -154,7 +154,7 @@ The following example shows a template of container resource:
 }"""^^xsd:string .
 ```
 
-When processor will be transforming request with a relative Request-URI matching the above template such as `/container`, it will redirect to ``/container?limit=0&offset=15&order-by=date&`` and execute the following SPARQL query:
+When processor will be transforming request with a relative Request-URI matching the above template such as `/container`, it will redirect to ``/container?limit=0&offset=20&order-by=title&`` and execute the following SPARQL query:
 ```
 DESCRIBE ?subject WHERE {
     {
@@ -163,8 +163,8 @@ DESCRIBE ?subject WHERE {
             ?subject ?property ?object .
         }
         LIMIT 0
-        OFFSET 15
-        ORDER BY ?date
+        OFFSET 20
+        ORDER BY ?title
     } .
 }
 ```
