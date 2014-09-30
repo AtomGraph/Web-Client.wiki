@@ -100,22 +100,18 @@ Resource templates SHOULD be defined in a sitemap ontology using OWL class restr
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix lda: <http://purl.org/linked-data/api/vocab#> .
+@prefix gp: <http://processor.graphity.org/ontology#> .
 @prefix sp: <http://spinrdf.org/sp#> .
 @prefix spin: <http://spinrdf.org/spin#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
-:Resource a owl:Class ;
+:Resource a owl:Class, gp:Template ;
     rdfs:subClassOf foaf:Document ,
-	[ a owl:Restriction ;
-		owl:onProperty lda:uriTemplate ;
-		owl:hasValue "/{path: .*}"
-	] ;
-    spin:query [ a :DescribeTemplate ] .
+    gp:uriTemplate "/{path: .*}" ;
+    spin:query :Describe .
 
-:DescribeTemplate a spin:Template ;
-    spin:body [ a sp:Describe ;
-        sp:text """DESCRIBE ?this"""^^xsd:string ] .
+:Describe a sp:Query, sp:Describe ;
+    sp:text """DESCRIBE ?this"""^^xsd:string .
 ```
 
 ## 4.2 GET
@@ -138,15 +134,16 @@ The following example shows a template of container resource:
 ```
 # namespace prefixes not repeated
 
-:ResourceContainer a owl:Class ,
-    [ a owl:Restriction ;
-        owl:onProperty lda:uriTemplate ;
-        owl:hasValue "/resources"
-    ] ;
-    spin:query [ a :DescribeResourcesTemplate ] .
+:Container a owl:Class, gp:Template ;
+    rdfs:subClassOf foaf:Document, ldp:Container, sioc:Container ;
+    gp:limit 0 ; # required
+    gp:offset 20 ;
+    gp:orderBy "title"^^xsd:string ;
+    gp:desc true ;
+    gp:uriTemplate "/container" ;
+    spin:query <#DescribeResources> .
 
-:DescribeResourcesTemplate a spin:Template ;
-    spin:body [  a       sp:Describe ;
+:DescribeResourcesTemplate a sp:Query, sp:Describe ;
       sp:text """DESCRIBE ?subject WHERE {
     {
         SELECT ?subject
@@ -154,10 +151,10 @@ The following example shows a template of container resource:
             ?subject ?property ?object .
         }
     } .
-}"""^^xsd:string ] .
+}"""^^xsd:string .
 ```
 
-When processor will be transforming request with a relative Request-URI matching the above template such as `/resources?limit=0&offset=20`, it will execute the following SPARQL query:
+When processor will be transforming request with a relative Request-URI matching the above template such as `/container`, it will redirect to ``/container?limit=0&offset=15&order-by=date&`` and execute the following SPARQL query:
 ```
 DESCRIBE ?subject WHERE {
     {
@@ -166,7 +163,8 @@ DESCRIBE ?subject WHERE {
             ?subject ?property ?object .
         }
         LIMIT 0
-        OFFSET 20
+        OFFSET 15
+        ORDER BY ?date
     } .
 }
 ```
