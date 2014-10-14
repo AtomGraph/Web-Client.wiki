@@ -1,9 +1,9 @@
-Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<init-param>`, for example:
+Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<context-param>`, for example:
 
-        <init-param>
+        <context-param>
             <param-name>http://rdfs.org/ns/void#sparqlEndpoint</param-name>
             <param-value>http://dydra.com/graphity/client/sparql</param-value>
-        </init-param>
+        </context-param>
 
 Currently supported parameters
 ------------------------------
