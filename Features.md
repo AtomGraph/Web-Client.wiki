@@ -7,7 +7,7 @@ What Graphity provides for users as out-of-the-box generic features:
 * multiple rendering modes (currently item/list/table)
 * input data validation with SPIN constraints
 * pagination and item URI skolemization for container resources
-* SPARQL endpoint with interactive results
+* SPARQL endpoint with interactive results and highlighted syntax
 * loading RDF data from remote Linked Data sources
 * HTTP content negotiation and caching
 
