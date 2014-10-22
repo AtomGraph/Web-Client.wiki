@@ -1,4 +1,4 @@
-For a sample `Hello World` kind of application using Graphity, check out [sample webapp](../../blog-app).
+For a sample `Hello World` kind of application using Graphity, check out sample [blog app](../../blog-app).
 
 In Java
 -------
