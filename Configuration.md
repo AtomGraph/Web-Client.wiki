@@ -5,6 +5,12 @@ Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.x
             <param-value>org/graphity/client/dataset/dataset.trig</param-value>
         </context-param>
 
+All context parameters can be [overridden in the servlet container](http://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Defining_a_context) by using `<Context>` descriptor:
+
+        <Context antiJARLocking="true" path="/graphity-server">
+            <Parameter name="http://graphity.org/gp#datasetLocation" value="org/graphity/client/dataset/dataset.trig" override="false"/>
+        </Context>
+
 Currently supported parameters
 ------------------------------
 
