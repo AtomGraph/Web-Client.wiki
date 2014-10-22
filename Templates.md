@@ -97,7 +97,7 @@ There are currently following default template modes that should be reused by Gr
     * `gc:CreateMode` which renders an RDF/POST form for creation of new resource
     * `gc:EditMode` which renders an RDF/POST form for editing of existing resource
 
-The default XSLT 2.0 stylesheets can be found under [src/main/resources/org/graphity/client/writer](../tree/master/src/main/resources/org/graphity/client/writer). The master layout stylesheet imports vocabulary-specific resource-level stylesheets, and XSLT [import precedence](http://www.w3.org/TR/xslt20/#dt-import-precedence) affects selection of the matching template. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources-by-page-of', $absolute-path)` where the key definition is:
+The default XSLT 2.0 stylesheets can be found under [src/main/webapp/static/org/graphity/client/xsl](../tree/master/src/main/webapp/static/org/graphity/client/xsl). The master layout stylesheet imports vocabulary-specific resource-level stylesheets, and XSLT [import precedence](http://www.w3.org/TR/xslt20/#dt-import-precedence) affects selection of the matching template. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources-by-page-of', $absolute-path)` where the key definition is:
 
     <xsl:key name="resources-by-page-of" match="*[@rdf:about]" use="ldp:pageOf/@rdf:resource"/>
 
