@@ -3,27 +3,19 @@ For a sample `Hello World` kind of application using Graphity, check out [sample
 In Java
 -------
 
-* extend Resource from [org.graphity.client.model.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/ResourceBase.java). Alternatively, you can extend [org.graphity.client.model.GlobalResourceBase](../blob/master/src/main/java/org/graphity/client/model/GlobalResourceBase.java) which includes Linked Data browser/client functionality.
+* extend Resource from [org.graphity.client.model.impl.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/impl/ResourceBase.java). Alternatively, you can extend [org.graphity.client.model.impl.GlobalResourceBase](../blob/master/src/main/java/org/graphity/client/model/impl/GlobalResourceBase.java) which includes Linked Data browser/client functionality.
 * override the JAX-RS-compatible constructor and remember to add annotations its arguments
 
-        public ResourceBase(@Context UriInfo uriInfo, @Context Request request, @Context HttpHeaders httpHeaders, @Context ResourceConfig resourceConfig,
-            @Context OntModel sitemap, @Context SPARQLEndpoint endpoint,
-            @QueryParam("limit") @DefaultValue("20") Long limit,
-            @QueryParam("offset") @DefaultValue("0") Long offset,
-            @QueryParam("order-by") String orderBy,
-            @QueryParam("desc") @DefaultValue("false") Boolean desc,
-            @QueryParam("graph") URI graphURI,
-            @QueryParam("mode") URI mode)
-        {
-            super(uriInfo, request, httpHeaders,
-                resourceConfig, sitemap, endpoint,
-                limit, offset, orderBy, desc,
-                graphURI, mode);
+    public ResourceBase(@Context UriInfo uriInfo, @Context SPARQLEndpoint endpoint, @Context OntClass ontClass,
+            @Context Request request, @Context ServletContext servletContext, @Context HttpHeaders httpHeaders, @Context ResourceContext resourceContext)
+    {
+	super(uriInfo, endpoint, ontClass,
+                request, servletContext, httpHeaders, resourceContext);
+	
+	// custom logic
+    }
 
-            // custom logic
-        }
-
-* override `@Path` class annotation
+* override `@Path` class annotation only if you need a more specific URI template for the resource class
 
 * extend Application from [org.graphity.client.ApplicationBase](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java)
 * configure JAX-RS application class in web.xml
