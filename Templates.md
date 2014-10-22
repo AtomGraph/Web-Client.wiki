@@ -68,7 +68,7 @@ Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store an
 
 Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, it is always bound to the URI of the request (including query string). In other words, if you define a template with query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
 
-Read more about SPIN: [SPIN - SPARQL Inferencing Notation](http://spinrdf.org). 
+Read more about [SPIN - SPARQL Inferencing Notation](http://spinrdf.org). 
 
 XSLT
 ----
