@@ -5,89 +5,70 @@ Graphity sitemap ontology contains resource templates expressed in RDF/OWL. Reso
 * their URI identifiers share the same URI pattern (match specified URI template)
 * their RDF representation was generated from SPARQL queries sharing the same pattern (match specified SPIN template)
 
-An example of a resource template for the ontology document:
+An example of a resource template:
 
-    :OntologyDocResource a owl:Class ;
-        rdfs:subClassOf foaf:Document ,
-    	[ a owl:Restriction ;
-            owl:onProperty lda:uriTemplate ;
-            owl:hasValue "/ontology"
-    	] ,
-        [ a owl:Restriction ;
-            owl:onProperty gp:cacheControl ;
-            owl:hasValue "public, max-age=3600"
-        ] ;
-        spin:query [ a gp:ConstructResourcesTemplate ] ;
-        rdfs:label "Ontology document resource" ;
-        rdfs:isDefinedBy : .
+    <#LabelResourcesContainer> a owl:Class, gp:Template ;
+        rdfs:subClassOf foaf:Document, ldp:Container, sioc:Container, lda:ListEndpoint ;
+        gp:uriTemplate "/resources/labelled" ;
+        spin:query <#DescribeLabelResources> ;
+        gp:limit 20 ;
+        gp:orderBy "label"^^xsd:string ;
+        rdfs:label "Labelled resource container" ;
+        rdfs:isDefinedBy <#> .
 
-In this example, resource with `/ontology` URI template is mapped to a SPARQL query built from `gp:ConstructResourcesTemplate` SPIN template. URI template is modeled as OWL retriction subclass, while the SPIN template is attached directly using `spin:query` property.
+In this example, resource's URI template is `/resources/labelled`, defined using `gp:uriTemplate` property. The template is mapped to the following SPARQL query in SPIN syntax using `spin:query` property:
 
-During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI `ontology` (relativized against webapps base URI) is requested, the following query from GP vocabulary will be executed:
+    <#DescribeLabelResources>    a       sp:Describe, sp:Query ;
+          sp:text """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+    PREFIX sioc: <http://rdfs.org/sioc/ns#>
+    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dct:  <http://purl.org/dc/terms/>
+    
+    DESCRIBE ?this ?resource WHERE {
+        {
+            SELECT ?resource
+            WHERE {
+                ?resource rdfs:label|dct:title ?label .
+                FILTER isURI(?resource) .
+            }
+        } .
+    }"""^^xsd:string .
 
-    CONSTRUCT {
-        ?subject ?property ?object .
-    }
-    WHERE {
-        ?subject ?property ?object .
+
+During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI /resources/labelled` (relativized against webapps base URI) is requested, the SPIN query will be built with `gp:limit` and `gp:orderBy` modifier values and executed:
+
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+    PREFIX sioc: <http://rdfs.org/sioc/ns#>
+    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dct:  <http://purl.org/dc/terms/>
+
+    DESCRIBE ?this ?resource WHERE {
+        {
+            SELECT ?resource
+            WHERE {
+                ?resource rdfs:label|dct:title ?label .
+                FILTER isURI(?resource) .
+            }
+	    LIMIT 20
+	    ORDER BY ?label
+        } .
     }
 
 URI templates
 -------------
 
-Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/ontology` takes precedence over the catch-all `/{path: .*}`.
-
-The `lda:uriTemplate` property is borrowed from the [Linked Data API vocabulary](http://code.google.com/p/linked-data-api/wiki/API_Vocabulary). We are also considering reusing [POWDER](http://www.w3.org/TR/powder-dr/) for OWL modelling based on URI templates.
+Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled takes precedence over the catch-all `/{path: .*}`.
 
 SPIN templates
 --------------
 
-Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN templates](http://spinrdf.org/spin.html#spin-templates) using the `spin:query` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
-
-Templates are instances of `spin:Template` and have query attached to them using the `spin:body` property. It is possible to define arguments for SPIN templates using `spin:constraint`, and set them in the template call. SPIN template example with `type` as an argument :
-
-	:DescribeInstancesTemplate a spin:Template ;
-	    spin:body :DescribeInstances ;
-	    spin:constraint [ a       spl:Argument ;
-			spl:predicate :type ;
-			spl:valueType rdfs:Resource
-		] ;
-	    rdfs:isDefinedBy : .
-
-	:DescribeInstances    a       sp:Describe, sp:Query ;
-	      sp:text """DESCRIBE ?instance WHERE {
-	    {
-		SELECT ?instance
-		WHERE {
-		    ?instance a ?type .
-		}
-	    } .
-	}"""^^xsd:string .
-
-A call to this template (e.g. `spin:query [ a :DescribeInstancesTemplate ]`) without arguments will produce a query as shown above in `:DescribeInstances`, where `?type` is a variable. However, the `type` argument can be set in the template call, for example:
-
-	spin:query [ a :DescribeInstancesTemplate ;
-	    :type void:Dataset
-	] ;
-
-Variable `?type` is bound to a value, which is a URI resource `void:Dataset` in this case. This template call produces such query:
-
-	DESCRIBE ?instance WHERE {
-	    {
-		SELECT ?instance
-		WHERE {
-		    ?instance a <http://rdfs.org/ns/void#Dataset> .
-		}
-	    } .
-	}
-
-It is useful to have SPIN templates for a class of SPARQL queries that have the same structure and only differ by values being bound. In the example above, a query returning descriptions of instances of some type is defined as a template with the type as an argument, instead of having a version of the query for each of the types.
-
-The examples above assume both the templates, the queries and the calls are in the same RDF graph. However, queries, templates and arguments can also be defined in an external document and/or using a different namespace. [Graphity Processor vocabulary](https://github.com/Graphity/graphity-browser/blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl) contains some pre-defined, commonly used SPIN templates such as `gp:ConstructResourcesTemplate` that you can reuse (by importing the GP OWL vocabulary and referencing them). You can of course define your own SPIN templates and queries in your own ontology, by adding their RDF representations.
+Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN queries](http://spinrdf.org/sp.html#sp-Queries) using the `spin:query` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
 
 Like in SPIN API, `?this` variable has a special meaning in Graphity. When processsing SPARQL query, it is always bound to the URI of the request (including query string). In other words, if you define a template with query `DESCRIBE ?this`, what will be executed is `DESCRIBE <http://localhost:8080/>` if request to [http://localhost:8080](http://localhost:8080) matches this template.
 
-Read more about SPIN templates: [SPIN - Modeling Vocabulary](http://spinrdf.org/spin.html). 
+Read more about SPIN: [SPIN - SPARQL Inferencing Notation](http://spinrdf.org). 
 
 XSLT
 ----
