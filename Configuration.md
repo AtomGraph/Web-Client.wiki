@@ -12,7 +12,7 @@ Currently supported parameters
   <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
   <dd>Location of the RDF quad file which will be served as the webapp's dataset. Relative to the [src/main/resources/](../blob/master/src/main/resources/) folder</dd>
   <dt><samp>http://graphity.org/gp#ontology</samp></dt>
-  <dd>URI for sitemap OWL ontology for this application. Needs to refer to <samp>owl:Ontology<samp> instance, not the ontology file. Can be mapped to a local file using [prefix-mapping.n3](../blob/master/src/main/resources/prefix-mapping.n3).</dd>
+  <dd>URI for sitemap OWL ontology for this application. Needs to refer to <samp>owl:Ontology</samp> instance, not the ontology file. Can be mapped to a local file using [prefix-mapping.n3](../blob/master/src/main/resources/prefix-mapping.n3).</dd>
   <dt><samp>http://graphity.org/gc#stylesheet</samp></dt>
   <dd>Master XSLT stylesheet for this application. Relative to [src/main/webapp](../blob/master/src/main/webapp) as well as the base URI of the deployed application.</dd>
   <dt><samp>http://www.w3.org/ns/sparql-service-description#endpoint</samp></dt>
