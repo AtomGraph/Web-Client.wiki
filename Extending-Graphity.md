@@ -39,7 +39,7 @@ In sitemap ontology
             owl:imports gc:, sp:, spin:, lda:, foaf:, sioc: .
 
 * create `/src/main/resources/prefix-mapping.n3` to configure mappings to locally cached copies of vocabularies, if any
-* configure sitemap ontology location in web.xml
+* [Configuration](configure) sitemap ontology location in web.xml
 
         <context-param>
             <param-name>http://graphity.org/gp#ontology</param-name>
@@ -57,7 +57,7 @@ In XSLT
 
 * `xsl:import` [global-xhtml.xsl](../blob/master/src/main/webapp/static/org/graphity/client/xsl/global-xhtml.xsl) to use default layout with LD browser capabilities
 * make copies of local-xhtml.xsl and/or layout.xsl and remove/change the templates for custom layout
-* configure stylesheet location in web.xml
+* [Configuration](configure) stylesheet location in web.xml
 
         <context-param>
             <param-name>http://graphity.org/gc#stylesheet</param-name>
