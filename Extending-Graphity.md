@@ -40,16 +40,16 @@ In sitemap ontology
 
 * `owl:import` [Graphity Client ontology](../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl) or [Graphity Processor ontology](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)
 
-        : a owl:Ontology ;
-            owl:imports gp:, lda: , void:, foaf: .
+        <http://graphity.org/gcs#> a owl:Ontology, gp:Sitemap ;
+            owl:imports gc:, sp:, spin:, lda:, foaf:, sioc: .
 
 * create `/src/main/resources/prefix-mapping.n3` to configure mappings to locally cached copies of vocabularies, if any
 * configure sitemap ontology location in web.xml
 
-        <init-param>
-            <param-name>http://processor.graphity.org/ontology#ontologyLocation</param-name>
-            <param-value>com/sample/ontology/sitemap.ttl</param-value>
-        </init-param>
+        <context-param>
+            <param-name>http://graphity.org/gp#ontology</param-name>
+            <param-value>http://graphity.org/gcs#</param-value>
+        </context-param>
 
 In XSLT
 -------
