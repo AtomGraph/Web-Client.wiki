@@ -6,13 +6,16 @@ In Java
 * extend Resource from [org.graphity.client.model.impl.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/impl/ResourceBase.java). Alternatively, you can extend [org.graphity.client.model.impl.GlobalResourceBase](../blob/master/src/main/java/org/graphity/client/model/impl/GlobalResourceBase.java) which includes Linked Data browser/client functionality.
 * override the JAX-RS-compatible constructor and remember to add annotations its arguments
 
-        public ResourceBase(@Context UriInfo uriInfo, @Context SPARQLEndpoint endpoint, @Context OntClass ontClass,
-                @Context Request request, @Context ServletContext servletContext, @Context HttpHeaders httpHeaders, @Context ResourceContext resourceContext)
+        public class ResourceBase extends org.graphity.processor.model.impl.ResourceBase
         {
-            super(uriInfo, endpoint, ontClass,
-                request, servletContext, httpHeaders, resourceContext);
+            public ResourceBase(@Context UriInfo uriInfo, @Context SPARQLEndpoint endpoint, @Context OntClass ontClass,
+                @Context Request request, @Context ServletContext servletContext, @Context HttpHeaders httpHeaders, @Context ResourceContext resourceContext)
+            {
+                super(uriInfo, endpoint, ontClass,
+                    request, servletContext, httpHeaders, resourceContext);
         
-            // custom logic
+                // custom logic
+            }
         }
 
 * override `@Path` class annotation only if you need a more specific URI template for the resource class
