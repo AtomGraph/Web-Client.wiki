@@ -1,56 +1,37 @@
 Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<context-param>`, for example:
 
         <context-param>
-            <param-name>http://rdfs.org/ns/void#sparqlEndpoint</param-name>
-            <param-value>http://dydra.com/graphity/client/sparql</param-value>
+            <param-name>http://graphity.org/gp#datasetLocation</param-name>
+            <param-value>org/graphity/client/dataset/dataset.trig</param-value>
         </context-param>
 
 Currently supported parameters
 ------------------------------
 
-<table>
-  <thead>
-    <tr>
-      <th>Property</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>http://rdfs.org/ns/void#sparqlEndpoint</code></td>
-      <td>(Remote) SPARQL endpoint Graphity is operating on. This endpoint is also accessible via local endpoint proxy,
-e.g. <code><a href="http://localhost:8080/sparql">http://localhost:8080/sparql</a></code>. By default, none is specified, in which case Graphity is serving its own sitemap ontology on the local endpoint</td>
-    </tr>
-    <tr>
-      <td><code>http://jena.hpl.hp.com/Service#queryAuthUser</code></td>
-      <td>Username for authentication against the SPARQL endpoint (so far only HTTP Basic authentication is supported)</td>
-    </tr>
-    <tr>
-      <td><code>http://jena.hpl.hp.com/Service#queryAuthPwd</code></td>
-      <td>Password for authentication against the SPARQL endpoint (so far only HTTP Basic authentication is supported)</td>
-    </tr>
-    <tr>
-      <td><code>http://server.graphity.org/ontology#resultLimit</code></td>
-      <td><code>LIMIT</code> value Graphity sets on <code>SELECT</code> queries executed against the local SPARQL endpoint, in order to limit the number of results</td>
-    </tr>
-    <tr>
-      <td><code>http://processor.graphity.org/ontology#ontologyPath</code></td>
-      <td>Path (relative to webapp base URI) on which ontology graph will be accessible. It resolves to e.g. <code><a href="http://localhost:8080/ontology">http://localhost:8080/ontology</a></code>.</td>
-    </tr>
-    <tr>
-      <td><code>http://processor.graphity.org/ontology#ontologyLocation</code></td>
-      <td>Location of the sitemap ontology RDF file</td>
-    </tr>
-    <tr>
-      <td><code>http://client.graphity.org/ontology#stylesheet</code></td>
-      <td>Location of the master XSLT stylesheet that transforms RDF/XML to XHTML user interface</td>
-    </tr>
-    <tr>
-      <td><code><a href="https://jersey.java.net/nonav/apidocs/1.16/jersey/com/sun/jersey/spi/container/servlet/ServletContainer.html#PROPERTY_WEB_PAGE_CONTENT_REGEX">com.sun.jersey.config.property.WebPageContentRegex</a></code></td>
-      <td>RegExp templates of relative paths on which static content (such as CSS and JavaScript files) will be served</td>
-    </tr>
-  </tbody>
-</table>
+<dl>
+  <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
+  <dd>Location of the RDF quad file which will be served as the webapp's dataset. Relative to the [src/main/resources/](../blob/master/src/main/resources/) folder</dd>
+  <dt><samp>http://graphity.org/gp#ontology</samp></dt>
+  <dd>URI for sitemap OWL ontology for this application. Needs to refer to <samp>owl:Ontology<samp> instance, not the ontology file. Can be mapped to a local file using [prefix-mapping.n3](../blob/master/src/main/resources/prefix-mapping.n3).</dd>
+  <dt><samp>http://graphity.org/gc#stylesheet</samp></dt>
+  <dd>Master XSLT stylesheet for this application. Relative to [src/main/webapp](../blob/master/src/main/webapp) as well as the base URI of the deployed application.</dd>
+  <dt><samp>http://www.w3.org/ns/sparql-service-description#endpoint</samp></dt>
+  <dd>SPARQL endpoint the server is operating on. This endpoint is also accessible via local endpoint proxy,
+e.g. <samp><a href="http://localhost:8080/sparql">http://localhost:8080/sparql</a></samp></dd>
+  <dt><samp>http://graphity.org/gs#graphStore</samp></dt>
+  <dd>Graph Store the server is operating on. This endpoint is also accessible via local endpoint proxy,
+e.g. <samp><a href="http://localhost:8080/service">http://localhost:8080/service</a></samp></dd>
+  <dt><samp>http://jena.hpl.hp.com/Service#queryAuthUser</samp></dt>
+  <dd>Username for authentication against the SPARQL endpoint/graph store (so far only HTTP Basic authentication is supported)</dd>
+  <dt><samp>http://jena.hpl.hp.com/Service#queryAuthPwd</samp></dt>
+  <dd>Password for authentication against the SPARQL endpoint/graph store (so far only HTTP Basic authentication is supported)</dd>
+  <dt><samp>http://graphity.org/gs#preemptiveAuth</samp></dt>
+  <dd>If set to <samp>true</samp>, preemptive HTTP Basic authentication for SPARQL endpoint and Graph Store is enabled. In this mode, credentials are included in the request even without challenge</dd>
+  <dt><samp>http://graphity.org/gs#cacheControl</samp></dt>
+  <dd>Value of <samp>Cache-Control</samp> response header for all responses</dd>
+  <dt><samp>http://graphity.org/gs#resultLimit</samp></dt>
+  <dd><samp>LIMIT</samp> value Graphity sets on <samp>SELECT</samp> queries executed against the local SPARQL endpoint, in order to limit the number of results</dd>
+</dl>
 
 As opposed to [Graphity Server configuration](../../graphity-ldp/blob/master/src/main/webapp/WEB-INF/web.xml) which specifies <code>Cache-Control</code> response header value for the whole application, the Client allows it to be configured in the sitemap per each [resource template](Templates).
 
