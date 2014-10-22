@@ -33,7 +33,7 @@ In Java
 In sitemap ontology
 -------------------
 
-* `owl:import` [Graphity Client ontology](../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl) or [Graphity Processor ontology](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)
+* `owl:import` `gc:` ([Graphity Client ontology](../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl)) if you want XHTML mode configuration or `gp:` ([Graphity Processor ontology](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)) for Linked Data functionality only
 
         <http://graphity.org/gcs#> a owl:Ontology, gp:Sitemap ;
             owl:imports gc:, sp:, spin:, lda:, foaf:, sioc: .
@@ -49,17 +49,17 @@ In sitemap ontology
 In XSLT
 -------
 
-* `xsl:import` [org/graphity/client/writer/local-xhtml.xsl](../blob/master/src/main/resources/org/graphity/client/writer/local-xhtml.xsl) to use default local webapp layout
+* `xsl:import` [local-xhtml.xsl](../blob/master/src/main/webapp/static/org/graphity/client/xsl/local-xhtml.xsl) to use default local webapp layout
 
-        <xsl:import href="../../../org/graphity/client/writer/functions.xsl"/>
-        <xsl:import href="../../../org/graphity/client/writer/group-sort-triples.xsl"/>
-        <xsl:import href="../../../org/graphity/client/writer/local-xhtml.xsl"/>
+        <xsl:import href="../../client/xsl/functions.xsl"/>
+        <xsl:import href="../../client/xsl/group-sort-triples.xsl"/>
+        <xsl:import href="../../client/xsl/local-xhtml.xsl"/>
 
-* `xsl:import` [org/graphity/client/writer/global-xhtml.xsl](../blob/master/src/main/resources/org/graphity/client/writer/global-xhtml.xsl) to use default layout with LD browser capabilities
+* `xsl:import` [global-xhtml.xsl](../blob/master/src/main/webapp/static/org/graphity/client/xsl/global-xhtml.xsl) to use default layout with LD browser capabilities
 * make copies of local-xhtml.xsl and/or layout.xsl and remove/change the templates for custom layout
 * configure stylesheet location in web.xml
 
-        <init-param>
-            <param-name>http://client.graphity.org/ontology#stylesheet</param-name>
-            <param-value>org/graphity/client/writer/global-xhtml.xsl</param-value>
-        </init-param>
+        <context-param>
+            <param-name>http://graphity.org/gc#stylesheet</param-name>
+            <param-value>static/org/graphity/blog/xsl/layout-xhtml.xsl</param-value>
+        </context-param>
