@@ -59,7 +59,7 @@ During [request processing](How-Graphity-works) in Graphity, if a resource with 
 URI templates
 -------------
 
-Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled takes precedence over the catch-all `/{path: .*}`.
+Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
 
 SPIN templates
 --------------
