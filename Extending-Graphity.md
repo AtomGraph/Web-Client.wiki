@@ -3,8 +3,7 @@ For a sample `Hello World` kind of application using Graphity, check out [sample
 In Java
 -------
 
-* extend Resource from [org.graphity.client.model.impl.ResourceBase](../blob/master/src/main/java/org/graphity/client/model/impl/ResourceBase.java). Alternatively, you can extend [org.graphity.client.model.impl.GlobalResourceBase](../blob/master/src/main/java/org/graphity/client/model/impl/GlobalResourceBase.java) which includes Linked Data browser/client functionality.
-* override the JAX-RS-compatible constructor and remember to add annotations its arguments
+* extend [resource class](../blob/master/src/main/java/org/graphity/client/model/impl/ResourceBase.java) and add a constructor with JAX-RS annotations
 
         public class ResourceBase extends org.graphity.processor.model.impl.ResourceBase
         {
@@ -19,6 +18,7 @@ In Java
         }
 
 * override `@Path` class annotation only if you need a more specific URI template for the resource class
+* alternatively, you can extend the [global resource](../blob/master/src/main/java/org/graphity/client/model/impl/GlobalResourceBase.java) class which includes Linked Data client functionality
 
 * extend Application from [org.graphity.client.ApplicationBase](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java)
 * configure JAX-RS application class in web.xml
