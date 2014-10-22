@@ -61,7 +61,7 @@ URI templates
 
 Graphity is currently using JAX-RS `@Path` [URI template syntax](http://docs.oracle.com/cd/E19798-01/821-1841/ginpw/index.html), which is based on [Java-style regexp pattern](http://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). JAX-RS defines a priority algorithm which Graphity is using to select the best match even if the request URI is matching multiple templates. For example, more specific `/resources/labelled` takes precedence over the catch-all `/{path: .*}`.
 
-SPIN templates
+Query templates
 --------------
 
 Graphity is using TopBraid [SPIN API](http://topbraid.org/spin/api/) to store and manage SPARQL queries as RDF. Queries are attached to resource classes as [SPIN queries](http://spinrdf.org/sp.html#sp-Queries) using the `spin:query` property. It expects a query resource, i.e. an instance of `sp:Ask`, `sp:Describe` etc., usually as a blank node. SPIN also allows using instances of [SPIN Templates](http://spinrdf.org/spin.html#spin-templates) wherever a query is expected (they are known as "template calls").
