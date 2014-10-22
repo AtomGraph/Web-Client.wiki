@@ -3,7 +3,7 @@ Resource templates
 
 Graphity sitemap ontology contains resource templates expressed in RDF/OWL. Resource template defines a class of resources that:
 * their URI identifiers share the same URI pattern (match specified URI template)
-* their RDF representation was generated from SPARQL queries sharing the same pattern (match specified SPIN template)
+* their RDF representation was generated from the same SPARQL query
 
 An example of a resource template:
 
@@ -36,7 +36,7 @@ In this example, resource's URI template is `/resources/labelled`, defined using
     }"""^^xsd:string .
 
 
-During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI /resources/labelled` (relativized against webapps base URI) is requested, the SPIN query will be built with `gp:limit` and `gp:orderBy` modifier values and executed:
+During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI `/resources/labelled` (relativized against webapps base URI) is requested, the SPIN query will be built with `gp:limit` and `gp:orderBy` modifier values and executed:
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
