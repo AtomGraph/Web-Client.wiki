@@ -5,7 +5,8 @@ What Graphity provides for users as out-of-the-box generic features:
 * declarative control of published data using URI and SPARQL templates
 * multilingual, responsive user interface built with Twitter Bootstrap
 * multiple rendering modes (currently item/list/table)
-* pagination on container resources
+* input data validation with SPIN constraints
+* pagination and item URI skolemization for container resources
 * SPARQL endpoint with interactive results
 * loading RDF data from remote Linked Data sources
 * HTTP content negotiation and caching
