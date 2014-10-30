@@ -83,19 +83,18 @@ Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout m
 * `/rdf:RDF/rdf:Description/*/@rdf:nodeID` object blank node ID
 
 There are currently following default template modes that should be reused by Graphity applications, if possible:
-* `rdf:RDF` - model level templates found in the master layout stylesheet
-    * default one which renders full resource description
+* `rdf:RDF` - model and resource level templates found in the master layout stylesheet
+    * `gc:ReadMode` which renders full resource description
     * `gc:ListMode` renders a list of resources (possibly with descriptions)
     * `gc:TableMode` renders a table with resources as rows and properties as columns
     * `gc:ThumbnailMode` renders a gallery of thumbnails
+    * `gc:CreateMode` which renders an RDF/POST form for creation of new resource
+    * `gc:EditMode` which renders an RDF/POST form for editing of existing resource
 * `rdf:Description` - resource level templates found in the per-vocabulary import stylesheets
     * default one which renders full resource description (by default header and property list)
-    * `gc:LabelMode` renders resource label
     * `gc:DescriptionMode` renders resource description
     * `gc:HeaderMode` renders resource header (by default with type information)
     * `gc:PropertyListMode` renders definition list with property names and values (by default grouped by resource types)
-    * `gc:CreateMode` which renders an RDF/POST form for creation of new resource
-    * `gc:EditMode` which renders an RDF/POST form for editing of existing resource
 
 The default XSLT 2.0 stylesheets can be found under [src/main/webapp/static/org/graphity/client/xsl](../tree/master/src/main/webapp/static/org/graphity/client/xsl). The master layout stylesheet imports vocabulary-specific resource-level stylesheets, and XSLT [import precedence](http://www.w3.org/TR/xslt20/#dt-import-precedence) affects selection of the matching template. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources-by-page-of', $absolute-path)` where the key definition is:
 
