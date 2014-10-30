@@ -63,7 +63,7 @@ globally. Consider that for a moment with the following factors:
 
 Many-to-many data integration approach does not scale and leads to exponential costs over the long term. The general "(Web) application is domain-specific source code" paradigm has become obsolete. Software cannot be un-written and billions of dollars are already spent on systems that were outdated before they even got installed. But how can we avoid this in the future? We need to take a fresh look at Web applications. The solution consists of the following:
 
-* _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm) where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs.
+* _uniform data model_. It is the hub in the scalable [spoke-hub distribution](http://en.wikipedia.org/wiki/Spoke-hub_distribution_paradigm) where different incompatible data models are the spokes, and through which universal [pivotal data conversion](http://en.wikipedia.org/wiki/Data_conversion#Pivotal_conversion) occurs. It is the [Unicode](http://en.wikipedia.org/wiki/Unicode) of data models.
 * _generic Web applications_. Implemented in a declarative fashion, they work natively on the uniform data model.
 * _quality data!_ The quality of data determines the quality of the application that is free of domain logic.
 
