@@ -1,3 +1,7 @@
+# DEPRECATED #
+
+Rewrite is pending.
+
 This document describes the use of HTTP for accessing, updating, creating and deleting resources from servers that expose their resources as Linked Data [[Linked Data](#ref-linked-data)].
 
 # 1 Terminology
