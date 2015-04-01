@@ -1,18 +1,14 @@
-Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) using `<context-param>`, for example:
-
-        <context-param>
-            <param-name>http://graphity.org/gp#datasetLocation</param-name>
-            <param-value>org/graphity/client/dataset/dataset.trig</param-value>
-        </context-param>
-
-All context parameters can be [overridden in the servlet container](http://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Defining_a_context) by using `<Context>` descriptor:
-
-        <Context antiJARLocking="true" path="/graphity-server">
-            <Parameter name="http://graphity.org/gp#datasetLocation" value="org/graphity/client/dataset/dataset.trig" override="false"/>
-        </Context>
+Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
 
 Currently supported parameters
 ------------------------------
+
+Each parameter is declared as `<init-param>` under `<servlet>`, for example:
+
+        <init-param>
+            <param-name>http://graphity.org/gp#datasetLocation</param-name>
+            <param-value>/org/graphity/client/dataset/dataset.trig</param-value>
+        </init-param>
 
 <dl>
   <dt><samp>http://graphity.org/gp#datasetLocation</samp></dt>
