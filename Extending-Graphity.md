@@ -41,10 +41,10 @@ In sitemap ontology
 * create `/src/main/resources/prefix-mapping.n3` to configure mappings to locally cached copies of vocabularies, if any
 * [configure](Configuration) sitemap ontology location in web.xml
 
-        <context-param>
-            <param-name>http://graphity.org/gp#ontology</param-name>
+        <init-param>
+            <param-name>http://graphity.org/gp#sitemap</param-name>
             <param-value>http://graphity.org/gcs#</param-value>
-        </context-param>
+        </init-param>
 
 In XSLT
 -------
