@@ -8,21 +8,22 @@ Graphity sitemap ontology contains resource templates expressed in RDF/OWL. Reso
 An example of a resource template:
 
     <#LabelResourcesContainer> a owl:Class, gp:Template ;
-        rdfs:subClassOf foaf:Document, ldp:Container, sioc:Container, lda:ListEndpoint ;
+        rdfs:subClassOf foaf:Document, gp:Container, sioc:Container ;
         gp:uriTemplate "/resources/labelled" ;
-        spin:query <#DescribeLabelResources> ;
-        gp:limit 20 ;
-        gp:orderBy "label"^^xsd:string ;
+        gp:query <#DescribeLabelResources> ;
+        gp:defaultLimit 20 ;
+        gp:defaultOrderBy "label"^^xsd:string ;
         rdfs:label "Labelled resource container" ;
         rdfs:isDefinedBy <#> .
 
 In this example, resource's URI template is `/resources/labelled`, defined using `gp:uriTemplate` property. The template is mapped to the following SPARQL query in SPIN syntax using `spin:query` property:
 
     <#DescribeLabelResources>    a       sp:Describe, sp:Query ;
-          sp:text """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          sp:text """
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
     PREFIX sioc: <http://rdfs.org/sioc/ns#>
-    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dc:   <http://purl.org/dc/elements/1.1/>
     PREFIX dct:  <http://purl.org/dc/terms/>
     
     DESCRIBE ?this ?resource WHERE {
@@ -36,7 +37,7 @@ In this example, resource's URI template is `/resources/labelled`, defined using
     }"""^^xsd:string .
 
 
-During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI `/resources/labelled` (relativized against webapps base URI) is requested, the SPIN query will be built with `gp:limit` and `gp:orderBy` modifier values and executed:
+During [request processing](How-Graphity-works) in Graphity, if a resource with relative URI `/resources/labelled` (relativized against webapps base URI) is requested, the SPIN query will be built with `gp:defaultLimit` and `gp:defaultOrderBy` modifier values and executed:
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX foaf: <http://xmlns.com/foaf/0.1/>
@@ -88,7 +89,7 @@ There are currently following default template modes that should be reused by Gr
     * `gc:ListMode` renders a list of resources (possibly with descriptions)
     * `gc:TableMode` renders a table with resources as rows and properties as columns
     * `gc:ThumbnailMode` renders a gallery of thumbnails
-    * `gc:CreateMode` which renders an RDF/POST form for creation of new resource
+    * `gp:ConstructMode` which renders an RDF/POST form for creation of new resource
     * `gc:EditMode` which renders an RDF/POST form for editing of existing resource
 * `rdf:Description` - resource level templates found in the per-vocabulary import stylesheets
     * default one which renders full resource description (by default header and property list)
@@ -98,7 +99,7 @@ There are currently following default template modes that should be reused by Gr
 
 The default XSLT 2.0 stylesheets can be found under [src/main/webapp/static/org/graphity/client/xsl](../tree/master/src/main/webapp/static/org/graphity/client/xsl). The master layout stylesheet imports vocabulary-specific resource-level stylesheets, and XSLT [import precedence](http://www.w3.org/TR/xslt20/#dt-import-precedence) affects selection of the matching template. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources-by-page-of', $absolute-path)` where the key definition is:
 
-    <xsl:key name="resources-by-page-of" match="*[@rdf:about]" use="ldp:pageOf/@rdf:resource"/>
+    <xsl:key name="resources-by-page-of" match="*[@rdf:about]" use="gp:pageOf/@rdf:resource"/>
 
 The transformations are plugged into the application using [`ModelXSLTWriter`](../blob/master/src/main/java/org/graphity/client/writer/ModelXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://jsr311.java.net/nonav/javadoc/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`ApplicationBase`](../blob/master/src/main/java/org/graphity/client/ApplicationBase.java). The main stylesheet that gets invoked by `ModelXSLTWriter` to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration). `ModelXSLTWriter` passes a number of JAX-RS parameters into the [`XSLTBuilder`](../blob/master/src/main/java/org/graphity/client/util/XSLTBuilder.java), such as `$gp:baseUri`, `$gp:requestUri`, `$gp:orderBy`, `$gc:lang`, `$gc:mode` etc.
 
