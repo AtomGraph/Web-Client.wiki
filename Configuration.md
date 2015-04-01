@@ -1,5 +1,15 @@
 Graphity is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
 
+JAX-RS application
+------------------
+
+Each Graphity application is also JAX-RS application and must have a configured entry class (either `ApplicationBase` from Graphity Client or its subclass):
+
+        <init-param>
+            <param-name>javax.ws.rs.Application</param-name>
+            <param-value>org.graphity.client.ApplicationBase</param-value>
+        </init-param>
+
 Currently supported parameters
 ------------------------------
 
