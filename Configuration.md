@@ -33,6 +33,6 @@ e.g. <samp><a href="http://localhost:8080/service">http://localhost:8080/service
   <dd><samp>LIMIT</samp> value Graphity sets on <samp>SELECT</samp> queries executed against the local SPARQL endpoint, in order to limit the number of results</dd>
 </dl>
 
-As opposed to [Graphity Server configuration](../../graphity-core/blob/master/src/main/webapp/WEB-INF/web.xml) which specifies <code>Cache-Control</code> response header value for the whole application, the Client allows it to be configured in the sitemap per each [resource template](Templates).
+As opposed to [Graphity Core configuration](../../graphity-core/blob/master/src/main/webapp/WEB-INF/web.xml) which specifies <code>Cache-Control</code> response header value for the whole application, the Client allows it to be configured in the sitemap per each [resource template](Templates).
 
 _At some point we might move to native RDF configuration._
