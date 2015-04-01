@@ -16,15 +16,15 @@ To add Graphity Client dependency:
         <dependencies>
             <dependency>
                 <groupId>org.graphity</groupId>
-                    <artifactId>client</artifactId>
-                    <version>1.1.1</version>
-                    <classifier>classes</classifier>
-	    </dependency>
-	    <dependency>
-                    <groupId>org.graphity</groupId>
-                    <artifactId>client</artifactId>
-                    <version>1.1.1</version>
-                    <type>war</type>
+                <artifactId>client</artifactId>
+                <version>1.1.1</version>
+                <classifier>classes</classifier>
+            </dependency>
+            <dependency>
+                <groupId>org.graphity</groupId>
+                <artifactId>client</artifactId>
+                <version>1.1.1</version>
+                <type>war</type>
             </dependency>
         </dependencies>
 
