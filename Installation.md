@@ -7,7 +7,7 @@ To run Graphity Client:
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
 * open the webapp in a browser (on an address such as [http://localhost:8080/](http://localhost:8080/); depends on host, Tomcat port and application context path)
 
-Using Client in your [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
+Using Client in your [Maven Web application](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)
 ------------------------
 
 To add Graphity Client dependency:
