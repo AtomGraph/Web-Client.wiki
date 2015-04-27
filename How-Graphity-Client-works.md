@@ -14,4 +14,4 @@ change the sitemap, and attaching SPARQL queries to retrieve the right data. Fur
 
 Dependencies
 ------------
-Graphity Client depends on [Graphity Processor](../../../graphity-processor) and on [Saxon](http://www.saxonica.com) which is used to perform XSLT transformations. Twitter [Bootstrap](http://twitter.github.io/bootstrap/) is used as CSS/JavaScript layout framework.
+Graphity Client depends on [Graphity Processor](../../graphity-processor) and on [Saxon](http://www.saxonica.com) which is used to perform XSLT transformations. Twitter [Bootstrap](http://twitter.github.io/bootstrap/) is used as CSS/JavaScript layout framework.
