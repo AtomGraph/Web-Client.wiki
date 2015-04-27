@@ -17,13 +17,13 @@ To add Graphity Client dependency:
             <dependency>
                 <groupId>org.graphity</groupId>
                 <artifactId>client</artifactId>
-                <version>1.1.1</version>
+                <version>1.1.2</version>
                 <classifier>classes</classifier>
             </dependency>
             <dependency>
                 <groupId>org.graphity</groupId>
                 <artifactId>client</artifactId>
-                <version>1.1.1</version>
+                <version>1.1.2</version>
                 <type>war</type>
             </dependency>
         </dependencies>
