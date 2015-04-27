@@ -28,4 +28,14 @@ Each parameter is declared as `<init-param>` under `<servlet>`, for example:
   <dd><samp>false</samp> to switch of XSLT stylesheet caching. By default <samp>true</samp>
 </dl>
 
+Static resources
+----------------
+
+It's convenient to choose one folder as the space for static resources such as CSS and images. The servlet mapping can be configured to default Tomcat servlet, which will serve from the `webapp` folder. In this case it's the `/static/` folder:
+
+        <servlet-mapping>
+            <servlet-name>default</servlet-name>
+            <url-pattern>/static/*</url-pattern>
+        </servlet-mapping>
+
 _At some point we might move to native RDF configuration._
