@@ -11,7 +11,9 @@ Using Client in your [Maven Web application](https://maven.apache.org/guides/int
 ------------------------
 
 To add Graphity Client dependency:
-* add Graphity Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file. The `<type>war</type>` dependency enables reuse of static resources from Graphity Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
+* add Graphity Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file.
+` <classifier>classes</classifier> addresses the `jar` artifact built into `war`
+`<type>war</type>` dependency enables reuse of static resources from Graphity Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
 
         <dependencies>
             <dependency>
