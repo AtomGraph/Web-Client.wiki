@@ -59,7 +59,7 @@ In XSLT
 * make copies of local-xhtml.xsl and/or layout.xsl and remove/change the templates for custom layout
 * [configure](Configuration) stylesheet location in web.xml
 
-        <context-param>
+        <init-param>
             <param-name>http://graphity.org/gc#stylesheet</param-name>
             <param-value>static/org/graphity/blog/xsl/layout-xhtml.xsl</param-value>
-        </context-param>
+        </init-param>
