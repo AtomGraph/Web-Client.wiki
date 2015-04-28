@@ -3,7 +3,7 @@ For a sample `Hello World` kind of application using Graphity, check out sample 
 In Java
 -------
 
-* extend [resource class](../blob/master/src/main/java/org/graphity/client/model/impl/ResourceBase.java) and add a constructor with JAX-RS annotations
+* extend root [resource class](../blob/master/src/main/java/org/graphity/client/model/impl/ResourceBase.java) and add a constructor with JAX-RS annotations
 
         public class ResourceBase extends org.graphity.processor.model.impl.ResourceBase
         {
