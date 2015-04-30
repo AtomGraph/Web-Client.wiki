@@ -1,3 +1,5 @@
+See also [Graphity Processor resource templates](../../graphity-processor/wiki/Templates).
+
 XSLT
 ----
 
