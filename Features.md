@@ -1,7 +1,7 @@
 Out-of-the-box
 --------------
 
-What Graphity Client provides all of [Graphity Processor features](../../graphity-processor/wiki/Features) and more:
+Graphity Client provides all of [Graphity Processor features](../../graphity-processor/wiki/Features) and more:
 * multilingual, mobile-ready user interface built with XSLT and Twitter Bootstrap
 * multiple rendering modes
 * SPARQL endpoint with interactive results and highlighted syntax
