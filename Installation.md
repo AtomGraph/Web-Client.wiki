@@ -3,7 +3,7 @@ Running standalone Client
 
 To run Graphity Client:
 * checkout the source code from this Git repository
-* build Client as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html) as specified by the default `standalone` Maven profile (`mvn -Pstandalone package`)
+* build Client as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html) as specified by the default `standalone` Maven profile: `mvn -Pstandalone package`
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
 * open the webapp in a browser (on an address such as [http://localhost:8080/](http://localhost:8080/); depends on host, Tomcat port and application context path)
 
