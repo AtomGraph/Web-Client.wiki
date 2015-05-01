@@ -9,8 +9,7 @@ Declarative components
 ----------------------
 Such architecture is robust and independent of programming language and platform. Ideally, when building a
 data-oriented Web application on Graphity, it is configured fully declaratively and the Java code of the processor
-is not touched. It is as simple as overriding XSLT templates to change the layout, entering URI templates to
-change the sitemap, and attaching SPARQL queries to retrieve the right data. Furthermore, all of the templates can be reused across Graphity applications, and we hope to build an ecosystem and a community around them. If required however, relevant Client classes and templates can be easily included and extended to achieve custom functionality.
+is not touched. It is as simple as overriding [XSLT templates](Templates#xslt) to change the layout, entering [URI templates](../../../graphity-processor/wiki/Templates#uri-templates) to change the sitemap, and attaching [SPARQL templates](../../../graphity-processor/wiki/Templates#query-templates) to retrieve the right data. Furthermore, all of the templates can be reused across Graphity applications, and we hope to build an ecosystem and a community around them. If required however, relevant Client classes and templates can be easily included and extended to achieve custom functionality.
 
 Dependencies
 ------------
