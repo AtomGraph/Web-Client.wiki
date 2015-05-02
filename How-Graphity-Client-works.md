@@ -1,4 +1,4 @@
-See also how [Graphity Processor works](../../../graphity-processor/wiki/How-Graphity-Processor-works).
+See also how [Graphity Processor works](../../graphity-processor/wiki/How-Graphity-Processor-works).
 
 User interface
 --------------
