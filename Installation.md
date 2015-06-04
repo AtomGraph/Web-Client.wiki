@@ -38,3 +38,11 @@ To add Graphity Client dependency:
         </overlays>
 
 * add `main/webapp/WEB-INF/web.xml` with [Configuration](Configuration)
+
+Deployment
+----------
+
+When you produce a WAR file of Graphity application, it needs to be deployed on a servlet container. We run and test on Tomcat, but others such as Glassfish should also work. You might need configure Tomcat options, for example:
+```
+-XX:MaxPermSize=256m -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true
+```
