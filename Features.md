@@ -1,7 +1,7 @@
 Out-of-the-box
 --------------
 
-Graphity Client provides all of [Graphity Processor features](../../graphity-processor/wiki/Features) and more:
+Graphity Client provides all of [Graphity Core] features(../../graphity-core) and more:
 * multilingual, mobile-ready user interface built with XSLT and Twitter Bootstrap
 * multiple rendering modes
 * SPARQL endpoint with interactive results and highlighted syntax
@@ -20,7 +20,7 @@ For developers
 --------------
 
 What Graphity provides for developers:
-* open-source code base built on Graphity Processor and and [Saxon](http://www.saxonica.com/products/products.xml)
+* open-source code base built on Graphity Core and and [Saxon](http://www.saxonica.com/products/products.xml)
 * support of established vocabularies such as FOAF and SIOC
 * fine-grained XLST templates for different Twitter Bootstrap layout components
 * builder classes for XSLT transformations
