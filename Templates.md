@@ -1,4 +1,4 @@
-See also [Graphity Processor resource templates](../../graphity-processor/wiki/Templates).
+See also [Graphity Processor resource templates](../../graphity-processor/wiki/Templates) for server-side Linked Data templates.
 
 XSLT
 ----
