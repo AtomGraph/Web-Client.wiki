@@ -2,28 +2,31 @@ Running standalone Client
 -------------------------
 
 To run Graphity Client:
-* checkout the source code from this Git repository
-* build Client as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html) as specified by the default `standalone` Maven profile: `mvn -Pstandalone package`
+* [build the Client from source](#building-from-source) as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
-* open the webapp in a browser (on an address such as [http://localhost:8080/](http://localhost:8080/); depends on host, Tomcat port and application context path)
+* open the webapp in a browser (on an address such as [http://localhost:8080/graphity-client](http://localhost:8080/graphity-client); it depends on host, Tomcat port and application context path)
 
-Using Client in your [Maven Web application](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)
-------------------------
+Using Client in your application
+--------------------------------
 
 To add Graphity Client dependency:
+* for a stable version
+  * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/client/)
+* for a `SNAPSHOT` version
+  * [build the Client from source](#building-from-source)
 * add Graphity Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file. `<classifier>classes</classifier>` addresses the `jar` artifact built into `war`. The `<type>war</type>` dependency enables reuse of static resources from Graphity Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
 
         <dependencies>
             <dependency>
                 <groupId>org.graphity</groupId>
                 <artifactId>client</artifactId>
-                <version>1.1.2</version>
+                <version>1.1.3</version>
                 <classifier>classes</classifier>
             </dependency>
             <dependency>
                 <groupId>org.graphity</groupId>
                 <artifactId>client</artifactId>
-                <version>1.1.2</version>
+                <version>1.1.3</version>
                 <type>war</type>
             </dependency>
         </dependencies>
@@ -37,7 +40,15 @@ To add Graphity Client dependency:
             </overlay>
         </overlays>
 
-* add `main/webapp/WEB-INF/web.xml` with [Configuration](Configuration)
+* add or edit `main/webapp/WEB-INF/web.xml` with [Configuration](Configuration)
+
+Building from source
+--------------------
+
+  * [install Graphity Core](../../../graphity-core/wiki/Installation) dependency
+  * checkout the source code
+  * build it as `jar` using Maven (`dependency` Maven profile: `mvn -Pdependency package`)
+  * build it as `war` using Maven (`standalone` Maven profile: `mvn -Pstandalone package`)
 
 Deployment
 ----------
