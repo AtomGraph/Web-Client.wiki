@@ -45,7 +45,7 @@ To add Graphity Client dependency:
 Building from source
 --------------------
 
-  * [install Graphity Core](../../../graphity-core/wiki/Installation) dependency
+  * [install Graphity Core](../../graphity-core/wiki/Installation) dependency
   * checkout the source code
   * build it as `jar` using Maven (`dependency` Maven profile: `mvn -Pdependency package`)
   * build it as `war` using Maven (`standalone` Maven profile: `mvn -Pstandalone package`)
