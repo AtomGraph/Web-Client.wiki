@@ -1,4 +1,4 @@
-For a sample `Hello World` kind of application using Graphity, check out sample [blog app](../../blog-app).
+For a sample `Hello World` kind of application using AtomGraph, check out sample [blog app](../../blog-app).
 
 In Java
 -------
@@ -33,7 +33,7 @@ In Java
 In sitemap ontology
 -------------------
 
-* `owl:import` `gc:` ([Graphity Client ontology](../blob/master/src/main/resources/org/graphity/client/ontology/sitemap.ttl)) if you want XHTML mode configuration or `gp:` ([Graphity Processor ontology](../blob/master/src/main/resources/org/graphity/processor/vocabulary/gp.ttl)) for Linked Data functionality only
+* `owl:import` `gc:` ([AtomGraph Client ontology](../blob/master/src/main/resources/org/graphity/client/gc.ttl)) if you want XHTML mode configuration or `gp:` ([AtomGraph Processor ontology](../blob/master/src/main/resources/org/graphity/processor/gp.ttl)) for Linked Data functionality only
 
         <http://graphity.org/gcs#> a owl:Ontology, gp:Sitemap ;
             owl:imports gc:, sp:, spin:, lda:, foaf:, sioc: .
@@ -42,7 +42,7 @@ In sitemap ontology
 * [configure](Configuration) sitemap ontology location in web.xml
 
         <init-param>
-            <param-name>http://graphity.org/gp#sitemap</param-name>
+            <param-name>http://graphity.org/gp#ontology</param-name>
             <param-value>http://graphity.org/gcs#</param-value>
         </init-param>
 
