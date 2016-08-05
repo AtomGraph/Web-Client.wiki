@@ -1,9 +1,9 @@
-See also server side [Linked Data templates](../../graphity-processor/wiki/Templates) implemented in [Graphity Processor](../../graphity-processor).
+See also server side [Linked Data Templates](../../Processor/wiki/Linked-Data-Templates) implemented in [AtomGraph Processor](../../Processor).
 
 XSLT
 ----
 
-Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for [Jena's RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject but does not nest:
+AtomGraph Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for [Jena's RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject but does not nest:
 * `/rdf:RDF` which represents the RDF model
 * `/rdf:RDF/rdf:Description` resource description which contains properties
 * `/rdf:RDF/rdf:Description/@rdf:about` (subject) resource URI
@@ -12,14 +12,14 @@ Graphity Client XSLT stylesheets work by transforming raw RDF/XML. Each layout m
 * `/rdf:RDF/rdf:Description/*/@rdf:resource` object resource
 * `/rdf:RDF/rdf:Description/*/@rdf:nodeID` object blank node ID
 
-There are currently following default template modes that should be reused by Graphity applications, if possible:
+There are currently following default template modes that should be reused by AtomGraph applications, if possible:
 * `rdf:RDF` - model and resource level templates found in the master layout stylesheet
     * `gc:ReadMode` which renders full resource description
     * `gc:ListMode` renders a list of resources (possibly with descriptions)
     * `gc:TableMode` renders a table with resources as rows and properties as columns
-    * `gc:ThumbnailMode` renders a gallery of thumbnails
-    * `gp:ConstructMode` which renders an RDF/POST form for creation of new resource
+    * `gc:GridMode` renders a gallery of thumbnails
     * `gc:EditMode` which renders an RDF/POST form for editing of existing resource
+    * `gc:ConstructMode` which renders an RDF/POST form for creation of new resource    
 * `rdf:Description` - resource level templates found in the per-vocabulary import stylesheets
     * default one which renders full resource description (by default header and property list)
     * `gc:DescriptionMode` renders resource description
