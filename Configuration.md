@@ -1,6 +1,6 @@
 See also [AtomGraph Processor configuration](../../Processor/wiki/Configuration).
 
-AtomGraph Web--Client is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
+AtomGraph Web-Client is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
 
 JAX-RS application
 ------------------
