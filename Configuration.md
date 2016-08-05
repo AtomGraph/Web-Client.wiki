@@ -1,11 +1,11 @@
-See also [Graphity Processor configuration](../../graphity-processor/wiki/Configuration).
+See also [AtomGraph Processor configuration](../../Processor/wiki/Configuration).
 
-Graphity Client is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
+AtomGraph Web--Client is configured in [web.xml](../blob/master/src/main/webapp/WEB-INF/web.xml) (usually located at `/src/main/webapp/WEB-INF`) 
 
 JAX-RS application
 ------------------
 
-Each GC application is also JAX-RS application and must have a configured entry class (either `ApplicationBase` from Graphity Client or its subclass):
+Each GC application is also JAX-RS application and must have a configured entry class (either `ApplicationBase` from AtomGraph Web-Client or its subclass):
 
         <init-param>
             <param-name>javax.ws.rs.Application</param-name>
