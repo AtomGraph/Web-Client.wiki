@@ -11,4 +11,4 @@ Web-Client applications only need to override [XSLT templates](Templates#xslt) i
 
 Dependencies
 ------------
-Web-Client depends on [AtomGraph Core](../../Saxon) and on [Saxon](http://www.saxonica.com) which is used to perform XSLT transformations. Twitter [Bootstrap](http://twitter.github.io/bootstrap/) is used as CSS/JavaScript layout framework.
+Web-Client depends on [AtomGraph Core](../../Core) and on [Saxon](http://www.saxonica.com) which is used to perform XSLT transformations. Twitter [Bootstrap](http://twitter.github.io/bootstrap/) is used as CSS/JavaScript layout framework.
