@@ -7,7 +7,7 @@ On the presentation layer, XSLT transforms the RDF/XML loaded by the processor i
 
 Declarative Web components
 ----------------------
-Web-Client applications only need to override [XSLT templates](Templates#xslt) in order to change UI layout for specific resources or data shapes, but the bulk of the fine-grained default templates in the [Web-Client XSLT library](../tree/master/src/main/webapp/static/org/graphity/client/xsl) can still be reused. In a similar fashion, Processor enables configuration of custom [Linked Data Templates](../../Processor/wiki/Templates) and queries in the application sitemap, but often the default ones can be reused. Furthermore, all of the templates can be reused across Web-Client applications, and we hope to build an ecosystem and a community around them.
+Web-Client applications only need to override [XSLT templates](Templates#xslt) in order to change UI layout for specific resources or data shapes, but the bulk of the fine-grained default templates in the [Web-Client XSLT library](../tree/master/src/main/webapp/static/org/graphity/client/xsl) can still be reused. In a similar fashion, Processor enables configuration of custom [Linked Data Templates](../../Processor/wiki/Linked-Data-Templates) and queries in the application sitemap, but often the default ones can be reused. Furthermore, all of the templates can be reused across Web-Client applications, and we hope to build an ecosystem and a community around them.
 
 Dependencies
 ------------
