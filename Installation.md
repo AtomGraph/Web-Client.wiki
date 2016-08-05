@@ -1,20 +1,20 @@
-Running standalone Client
+Running standalone Web-Client
 -------------------------
 
-To run Graphity Client:
+To run AtomGraph Web-Client:
 * [build from source](#building-from-source) as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
 * run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
 * open the webapp in a browser (on an address such as [http://localhost:8080/graphity-client](http://localhost:8080/graphity-client); it depends on host, Tomcat port and application context path)
 
-Using Client in your application
+Using Web-Client in your application
 --------------------------------
 
-To add Graphity Client dependency:
+To add AtomGraph Web-Client dependency:
 * for a stable version
   * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/client/)
 * for a `SNAPSHOT` version
   * [build from source](#building-from-source)
-* add Graphity Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file. `<classifier>classes</classifier>` addresses the `jar` artifact built into `war`. The `<type>war</type>` dependency enables reuse of static resources from Graphity Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
+* add AtomGraph Web-Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file. `<classifier>classes</classifier>` addresses the `jar` artifact built into `war`. The `<type>war</type>` dependency enables reuse of static resources from AtomGraph Web-Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
 
         <dependencies>
             <dependency>
@@ -45,7 +45,7 @@ To add Graphity Client dependency:
 Building from source
 --------------------
 
-  * [install Graphity Core](../../graphity-core/wiki/Installation) dependency
+  * [install AtomGraph Core](../../Core/wiki/Installation) dependency
   * checkout the source code
   * build it as `jar` using Maven (`dependency` Maven profile: `mvn -Pdependency package`)
   * build it as `war` using Maven (`standalone` Maven profile: `mvn -Pstandalone package`)
@@ -53,7 +53,7 @@ Building from source
 Deployment
 ----------
 
-When you produce a WAR file of Graphity application, it needs to be deployed on a servlet container. We run and test on [Tomcat](http://tomcat.apache.org) 7, but Tomcat 8 and others such as [Glassfish](https://glassfish.java.net) or [Jetty](http://www.eclipse.org/jetty/) should also work. You might need to configure Tomcat options, for example:
+When you produce a WAR file of Web-Client application, it needs to be deployed on a servlet container. We run and test on [Tomcat](http://tomcat.apache.org) 7, but Tomcat 8 and others such as [Glassfish](https://glassfish.java.net) or [Jetty](http://www.eclipse.org/jetty/) should also work. You might need to configure Tomcat options, for example:
 ```
 -XX:MaxPermSize=256m -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true
 ```
