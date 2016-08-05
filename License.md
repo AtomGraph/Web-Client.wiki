@@ -1,9 +1,9 @@
 Open-source
 -----------
 
-Graphity Client is licensed under [Apache License](http://www.apache.org/licenses/LICENSE-2.0.html).
+AtomGraph Web-Client is licensed under [Apache License](http://www.apache.org/licenses/LICENSE-2.0.html).
 
 Commercial
 ----------
 
-Commercial Graphity consulting, development, and support are available from [GraphityHQ](http://graphityhq.com). Commercial license is also an option.
+Commercial consulting, development, and support are available from [AtomGraph](http://atomgraph.com). Commercial license is also an option.
