@@ -22,6 +22,7 @@ Each parameter is declared as `<init-param>` under `<servlet>`, for example:
             <param-value>/static/org/graphity/client/xsl/global-xhtml.xsl</param-value>
         </init-param>
 
+<dl>
   <dt><samp>http://graphity.org/gc#stylesheet</samp></dt>
   <dd>Path to the master XSLT stylesheet for this application. Relative to <a href="../blob/master/src/main/webapp">src/main/webapp</a> as well as the base URI of the deployed application.</dd>
   <dt><samp>http://graphity.org/gc#cacheXSLT</samp></dt>
