@@ -3,7 +3,7 @@ See also server side [Linked Data Templates](../../Processor/wiki/Linked-Data-Te
 XSLT
 ----
 
-AtomGraph Web-Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for Jena's ["plain" RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject and does not nest resource descriptions:
+AtomGraph Web-Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for Jena's ["plain" RDF/XML](https://jena.apache.org/documentation/io/rdfxml_howto.html#rdfxml-rdfxml-abbrev) layout which groups statements by subject and does not nest resource descriptions:
 * `/rdf:RDF` which represents the RDF graph
 * `/rdf:RDF/rdf:Description` resource description which contains properties
 * `/rdf:RDF/rdf:Description/@rdf:about` (subject) resource URI
