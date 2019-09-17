@@ -1,6 +1,6 @@
 For a sample `Hello World` kind of application using Web-Client, check out sample [blog app](../../blog-app).
 
-In XSLT
+XSLT
 -------
 
 * `xsl:import` [external.xsl](../blob/master/src/main/webapp/static/com/atomgraph/client/xsl/bootstrap/2.3.2/external.xsl)
