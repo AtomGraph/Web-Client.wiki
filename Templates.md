@@ -20,7 +20,7 @@ There are currently following default template modes that should be reused by At
     * `bs2:Grid` renders a gallery of thumbnails
     * `bs2:Form` which renders an [RDF/POST](http://www.lsrn.org/semweb/rdfpost.html) form for for creation of new resources (when `$ac:forClass` is set) or editing of existing resource
 * `rdf:Description` - resource level templates found in the per-vocabulary import stylesheets
-    * default one which renders full resource description (by default header and property list)
+    * `bs2:Block` renders full resource description (by default header and property list)
     * `bs2:Header` renders resource header (by default with type information)
     * `bs2:PropertyList` renders definition list with property names and values (by default grouped by resource types)
 
