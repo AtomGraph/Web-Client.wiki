@@ -24,7 +24,7 @@ There are currently following default template modes that should be reused by At
     * `bs2:Header` renders resource header (by default with type information)
     * `bs2:PropertyList` renders definition list with property names and values (by default grouped by resource types)
 
-The default XSLT 2.0 stylesheets can be found under [src/main/webapp/static/com/atomgraph/client/xsl](../tree/master/src/main/webapp/static/com/atomgraph/client/xsl). The master layout stylesheet imports vocabulary-specific resource-level stylesheets, and XSLT [import precedence](http://www.w3.org/TR/xslt20/#dt-import-precedence) affects selection of the matching template. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources-by-page-of', $ac:uri)` where the key definition is:
+The default XSLT 2.0 stylesheets can be found under [src/main/webapp/static/com/atomgraph/client/xsl](../tree/master/src/main/webapp/static/com/atomgraph/client/xsl). The master layout stylesheet imports vocabulary-specific resource-level stylesheets, and XSLT [import precedence](http://www.w3.org/TR/xslt20/#dt-import-precedence) affects selection of the matching template. They use [Bootstrap](http://getbootstrap.com) as the front-end HTML/CSS framework. XSLT keys are used to lookup resource descriptions in the RDF/XML tree, for example `key('resources', $ac:uri)` where the key definition is:
 
     <xsl:key name="resources" match="*[*][@rdf:about] | *[*][@rdf:nodeID]" use="@rdf:about | @rdf:nodeID"/>
 
