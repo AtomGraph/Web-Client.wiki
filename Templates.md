@@ -3,8 +3,8 @@ See also server side [Linked Data Templates](../../Processor/wiki/Linked-Data-Te
 XSLT
 ----
 
-AtomGraph Web-Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for [Jena's RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject but does not nest:
-* `/rdf:RDF` which represents the RDF model
+AtomGraph Web-Client XSLT stylesheets work by transforming raw RDF/XML. Each layout mode is usually produced by transforming RDF result with a group templates for each level of RDF/XML elements, using additional metadata from vocabularies to improve user experience. The default stylesheets are implemented for Jena's ["plain" RDF/XML](http://jena.apache.org/documentation/io/rdfxml_howto.html) layout which groups statements by subject and does not nest resource descriptions:
+* `/rdf:RDF` which represents the RDF graph
 * `/rdf:RDF/rdf:Description` resource description which contains properties
 * `/rdf:RDF/rdf:Description/@rdf:about` (subject) resource URI
 * `/rdf:RDF/rdf:Description/@rdf:nodeID` (subject) blank node ID
@@ -18,7 +18,7 @@ There are currently following default template modes that should be reused by At
     * `bs2:List` renders a list of resources (possibly with descriptions)
     * `xhtml:Table` renders a table with resources as rows and properties as columns
     * `bs2:Grid` renders a gallery of thumbnails
-    * `bs2:Form` which renders an RDF/POST form for for creation of new resources (when `$ac:forClass` is set) or editing of existing resource
+    * `bs2:Form` which renders an [RDF/POST](http://www.lsrn.org/semweb/rdfpost.html) form for for creation of new resources (when `$ac:forClass` is set) or editing of existing resource
 * `rdf:Description` - resource level templates found in the per-vocabulary import stylesheets
     * default one which renders full resource description (by default header and property list)
     * `bs2:Header` renders resource header (by default with type information)
