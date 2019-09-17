@@ -31,7 +31,7 @@ The default XSLT 2.0 stylesheets can be found under [`src/main/webapp/static/com
 JAX-RS `MessageBodyWriter`
 ------------------------
 
-The transformations are plugged into the application using [`DatasetXSLTWriter`](../blob/master/src/main/java/com/atomgraph/client/writer/DatasetXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://jsr311.java.net/nonav/javadoc/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`Application`](../blob/master/src/main/java/com/atomgraph/client/Application.java). The main stylesheet that gets invoked by `DatasetXSLTWriter` to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration). `DatasetXSLTWriter` passes a number of JAX-RS parameters into the [`XSLTBuilder`](../blob/master/src/main/java/com/atomgraph/client/util/XSLTBuilder.java), such as:
+The transformations are plugged into the application using [`DatasetXSLTWriter`](../blob/master/src/main/java/com/atomgraph/client/writer/DatasetXSLTWriter.java) which implements JAX-RS [`MessageBodyWriter`](https://docs.oracle.com/javaee/7/api/javax/ws/rs/ext/MessageBodyWriter.html) and has to be registered as a provider in [`Application`](../blob/master/src/main/java/com/atomgraph/client/Application.java). The main stylesheet that gets invoked by `DatasetXSLTWriter` to produce response body (in case (X)HTML is requested) is [configurable in web.xml](Configuration). `DatasetXSLTWriter` passes a number of JAX-RS parameters into the [`XSLTBuilder`](../blob/master/src/main/java/com/atomgraph/client/util/XSLTBuilder.java), such as:
 
 * `$ldt:base`
 * `$ac:uri`
