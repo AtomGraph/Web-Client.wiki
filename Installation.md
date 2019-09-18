@@ -6,24 +6,24 @@ Use Docker image [`atomgraph/web-client`](https://hub.docker.com/r/atomgraph/web
 Using Web-Client in your application
 --------------------------------
 
-To add AtomGraph Web-Client dependency:
+To add Web-Client dependency:
 * for a stable version
-  * find [the latest one on Maven](http://mvnrepository.com/artifact/org.graphity/client/)
+  * find [the latest one on Maven](http://mvnrepository.com/artifact/com.atomgraph/client/)
 * for a `SNAPSHOT` version
   * [build from source](#building-from-source)
-* add AtomGraph Web-Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file. `<classifier>classes</classifier>` addresses the `jar` artifact built into `war`. The `<type>war</type>` dependency enables reuse of static resources from AtomGraph Web-Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
+* add Web-Client as a Maven dependency in your project using an IDE, or in the `pom.xml` file. `<classifier>classes</classifier>` addresses the `jar` artifact built into `war`. The `<type>war</type>` dependency enables reuse of static resources from AtomGraph Web-Client, such as [Twitter Bootstrap](http://twitter.github.io/bootstrap/) 
 
         <dependencies>
             <dependency>
-                <groupId>org.graphity</groupId>
+                <groupId>com.atomgraph</groupId>
                 <artifactId>client</artifactId>
-                <version>1.1.3</version>
+                <version>2.0.4</version>
                 <classifier>classes</classifier>
             </dependency>
             <dependency>
-                <groupId>org.graphity</groupId>
+                <groupId>com.atomgraph</groupId>
                 <artifactId>client</artifactId>
-                <version>1.1.3</version>
+                <version>2.0.4</version>
                 <type>war</type>
             </dependency>
         </dependencies>
@@ -32,7 +32,7 @@ To add AtomGraph Web-Client dependency:
 
         <overlays>
             <overlay>
-                <groupId>org.graphity</groupId>
+                <groupId>com.atomgraph</groupId>
                 <artifactId>client</artifactId>
             </overlay>
         </overlays>
@@ -42,15 +42,5 @@ To add AtomGraph Web-Client dependency:
 Building from source
 --------------------
 
-  * [install AtomGraph Core](../../Core/wiki/Installation) dependency
-  * checkout the source code
   * build it as `jar` using Maven (`dependency` Maven profile: `mvn -Pdependency package`)
   * build it as `war` using Maven (`standalone` Maven profile: `mvn -Pstandalone package`)
-
-Deployment
-----------
-
-When you produce a WAR file of Web-Client application, it needs to be deployed on a servlet container. We run and test on [Tomcat](http://tomcat.apache.org) 7, but Tomcat 8 and others such as [Glassfish](https://glassfish.java.net) or [Jetty](http://www.eclipse.org/jetty/) should also work. You might need to configure Tomcat options, for example:
-```
--XX:MaxPermSize=256m -Dorg.apache.tomcat.util.buf.UDecoder.ALLOW_ENCODED_SLASH=true
-```
