@@ -1,10 +1,7 @@
 Running standalone Web-Client
 -------------------------
 
-To run AtomGraph Web-Client:
-* [build from source](#building-from-source) as a [Maven Web application](http://maven.apache.org/guides/mini/guide-webapp.html)
-* run the webapp in an IDE or deploy the `.war` on a servlet container such as Tomcat
-* open the webapp in a browser (on an address such as [http://localhost:8080/graphity-client](http://localhost:8080/graphity-client); it depends on host, Tomcat port and application context path)
+Use Docker image [`atomgraph/web-client`](https://hub.docker.com/r/atomgraph/web-client/).
 
 Using Web-Client in your application
 --------------------------------
