@@ -6,7 +6,7 @@ AtomGraph Web-Client XSLT stylesheets work by transforming RDF/XML documents. Ea
 
 ## "RDF/XML plain" structure
 
-The default stylesheets are implemented for Jena's ["plain" RDF/XML](https://jena.apache.org/documentation/io/rdfxml_howto.html#rdfxml-rdfxml-abbrev) layout which groups statements by subject and does not nest resource descriptions:
+The default stylesheets are implemented for Jena's ["plain" RDF/XML](https://jena.apache.org/documentation/io/rdfxml_howto.html#rdfxml-rdfxml-abbrev) output which groups statements by subject and does not nest resource descriptions:
 * `/rdf:RDF` which represents the RDF graph
 * `/rdf:RDF/rdf:Description` resource description which contains properties
 * `/rdf:RDF/rdf:Description/@rdf:about` (subject) resource URI
