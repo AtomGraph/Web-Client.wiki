@@ -7,5 +7,4 @@ XML-based (RDF/XML) and plain-text (Turtle). [SPARQL 1.1](http://www.w3.org/TR/s
 specification of the RDF query language, supported by most RDF databases, called triplestores.
 
 Read more about Linked Data:
-* [Reinventing Web applications](Reinventing-Web-applications) describes how Linked Data solves data integration
 * [Linked Data at W3C](http://www.w3.org/standards/semanticweb/data)
